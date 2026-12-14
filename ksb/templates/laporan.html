@@ -1,0 +1,307 @@
+{% from "_makro.html" import badge, ton %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Investor Periode ke-{{ jp.periode }} · PT Kita Sukses Bersama</title>
+<style>
+{% include "_dasar.css" %}
+{% include "_laporan.css" %}
+</style>
+</head>
+<body class="laporan">
+<span class="kaki-teks">PT Kita Sukses Bersama · Laporan Investor Periode ke-{{ jp.periode }}{% if investor.mode_contoh %} · Contoh data; bukan laporan resmi{% endif %} · Angka dampak adalah estimasi</span>
+<span class="kepala-teks">Laporan Investor · Periode ke-{{ jp.periode }} ({{ jp|rentang }}) · {{ investor.sapaan }} {{ investor.nama_investor }}</span>
+{% if investor.mode_contoh %}
+<div class="watermark" aria-hidden="true">CONTOH</div>
+<div class="pita-contoh">CONTOH — Contoh data; bukan laporan resmi. Proyeksi dan dampak adalah estimasi.</div>
+{% endif %}
+<main class="kertas">
+
+<header class="kop">
+  <div class="logo">
+    <span class="logo-ksb">KSB</span>
+    <span class="logo-teks"><strong>PT KITA SUKSES BERSAMA</strong><small>CANGKANG SAWIT · PALM KERNEL SHELL</small></span>
+  </div>
+  <div class="kop-meta">
+    No. Dokumen: KSB/LBI/{{ per_tanggal.year }}/P{{ "%02d"|format(jp.periode) }}/[nomor]<br>
+    Disusun per: {{ per_tanggal|tanggal }} (hari ke-{{ hari_laporan }})
+  </div>
+</header>
+
+<div class="judul">
+  <p class="supra">LAPORAN UNTUK INVESTOR</p>
+  <h1>Laporan Periode ke-{{ jp.periode }}</h1>
+  <p class="sub">{{ jp|rentang }} · hari ke-{{ jp.hari_mulai }} s.d. hari ke-{{ jp.hari_akhir }} · periode {{ jp.periode }} dari {{ investor.jumlah_periode }} (setiap periode = 30 hari)</p>
+  <div class="garis-emas"></div>
+</div>
+
+<table class="identitas">
+  <tr>
+    <td class="k">Kepada Yth.</td><td class="v">: {{ investor.sapaan }} {{ investor.nama_investor }}</td>
+    <td class="k">Dana diterima</td><td class="v">: {{ investor.tanggal_dana_diterima|tanggal }} (hari ke-0)</td>
+  </tr>
+  <tr>
+    <td class="k">Pokok investasi</td><td class="v">: {{ investor.pokok_investasi|rupiah }}</td>
+    <td class="k">Porsi investor</td><td class="v">: {{ investor.porsi_dampak|persen(1) }} dari modal kerja ({{ investor.modal_kerja_total|rupiah_ringkas }})</td>
+  </tr>
+</table>
+
+{# ============================ 1. RINGKASAN ============================ #}
+<h2 class="bagian"><span class="no">1</span>Ringkasan</h2>
+<p>{{ investor.sapaan }} {{ investor.nama_investor }} yang kami hormati, berikut laporan operasional, keuangan,
+bagi hasil, dan estimasi dampak lingkungan untuk periode ke-{{ jp.periode }} ({{ jp|rentang }}).</p>
+
+<div class="kartu-baris">
+  <div class="kartu">
+    <div class="label">Tonase terkirim</div>
+    <div class="nilai">{{ ops.tonase_terkirim_t|angka(1) }}<span class="satuan">ton</span></div>
+    <div class="ket">{{ ops.jumlah_batch }} batch · berat timbang pelanggan</div>
+  </div>
+  <div class="kartu">
+    <div class="label">Laba kotor</div>
+    <div class="nilai">{{ keu.laba_kotor|rupiah_ringkas }}</div>
+    <div class="ket">{{ keu.cakupan|kali }} kewajiban bagi hasil</div>
+  </div>
+  <div class="kartu">
+    <div class="label">Bagi hasil periode ini</div>
+    <div class="nilai">{{ jp.total|rupiah_ringkas }}</div>
+    <div class="ket">{{ badge(bh_ini) }}</div>
+  </div>
+  <div class="kartu">
+    <div class="label">CO<sub>2</sub> fosil dihindari</div>
+    <div class="nilai">{{ dampak.co2_bersih_t|angka(0) }}<span class="satuan">ton</span></div>
+    <div class="ket">estimasi, bersih setelah angkutan</div>
+  </div>
+</div>
+
+<h3 class="sub">Poin utama</h3>
+<ul class="poin">
+  <li>Pengiriman {{ ton(ops.tonase_terkirim_t) }} cangkang dalam {{ ops.jumlah_batch }} batch (rata-rata {{ ton(ops.rata_rata_batch_t) }} per batch);
+      susut timbang {{ ops.susut|persen(2) }}
+      {%- if ops.susut_sesuai_standar %}, sesuai standar ≤ 1%{% else %}, <span class="melebihi">di atas standar ≤ 1%</span>{% endif %}.</li>
+  <li>Laba kotor {{ keu.laba_kotor|rupiah }} (margin {{ keu.margin_kotor|persen(1) }}); ROIC {{ keu.roic|persen(1) }} per 30 hari;
+      laba kotor setara {{ keu.cakupan|kali }} kewajiban bagi hasil periode ini.</li>
+  <li>Bagi hasil periode ke-{{ jp.periode }} sebesar {{ jp.bagi_hasil|rupiah }}{% if jp.pengembalian_pokok %} ditambah pengembalian pokok {{ jp.pengembalian_pokok|rupiah }}{% endif %}:
+      {% if bh_ini.lunas %}dibayar {{ bh_ini.tanggal_bayar|tanggal }} (hari ke-{{ bh_ini.hari_bayar }}), status <strong>{{ bh_ini.status }}</strong>.
+      {% else %}jatuh tempo {{ jp.jatuh_tempo|tanggal }} (hari ke-{{ jp.hari_jatuh_tempo }}), batas masa tenggang {{ jp.tenggat|tanggal }}; status <strong>{{ bh_ini.status }}</strong>.{% endif %}</li>
+  <li>Dokumen lengkap (BAP, BAST, invoice) untuk {{ ops.dokumen_lengkap }} dari {{ ops.jumlah_batch }} batch ({{ ops.dokumen_lengkap_persen|persen(0) }}).</li>
+  {% if berikut %}
+  <li>Bagi hasil berikutnya: periode ke-{{ berikut.periode }}, jatuh tempo {{ berikut.jatuh_tempo|tanggal }} (hari ke-{{ berikut.hari_jatuh_tempo }}){% if berikut.pengembalian_pokok %}, bersama pengembalian pokok {{ berikut.pengembalian_pokok|rupiah }}{% endif %}.</li>
+  {% else %}
+  <li>Ini periode terakhir: pokok investasi dikembalikan bersama bagi hasil periode ini.</li>
+  {% endif %}
+</ul>
+
+{% if catatan.catatan or catatan.rencana %}
+<div class="dua-kolom tetap-utuh" style="margin-top:10px">
+  {% if catatan.catatan %}<div class="kotak"><h3>Catatan periode ini</h3><ul>{% for c in catatan.catatan %}<li>{{ c }}</li>{% endfor %}</ul></div>{% endif %}
+  {% if catatan.rencana %}<div class="kotak"><h3>Rencana periode berikutnya</h3><ul>{% for c in catatan.rencana %}<li>{{ c }}</li>{% endfor %}</ul></div>{% endif %}
+</div>
+{% endif %}
+
+{# ============================ 2. OPERASIONAL ============================ #}
+<h2 class="bagian mulai-halaman"><span class="no">2</span>Operasional</h2>
+<div class="dua-kolom lebar-kiri">
+  <div>
+    <table class="data ops">
+      <tr><th>Indikator</th><th class="n">Periode ini</th><th class="n">Standar</th></tr>
+      <tr><td>Jumlah batch</td><td class="n">{{ ops.jumlah_batch }}</td><td class="n">—</td></tr>
+      <tr><td>Tonase loading</td><td class="n">{{ ton(ops.tonase_loading_t) }}</td><td class="n">—</td></tr>
+      <tr><td>Tonase diterima pelanggan</td><td class="n">{{ ton(ops.tonase_terkirim_t) }}</td><td class="n">—</td></tr>
+      <tr><td>Rata-rata per batch</td><td class="n">{{ ton(ops.rata_rata_batch_t, 2) }}</td><td class="n">—</td></tr>
+      <tr><td>Susut timbang</td>
+          <td class="n {% if not ops.susut_sesuai_standar %}melebihi{% endif %}">{{ ops.susut|persen(2) }}
+          {% if ops.susut_sesuai_standar %}<span class="cek">✓</span>{% else %}<span class="silang">✗</span>{% endif %}</td>
+          <td class="n">≤ 1%</td></tr>
+      <tr><td>Batch susut &gt; 1%</td><td class="n">{{ ops.batch_susut_di_atas_standar }} dari {{ ops.jumlah_batch }}</td><td class="n">—</td></tr>
+      <tr><td>Dokumen lengkap</td><td class="n">{{ ops.dokumen_lengkap_persen|persen(1) }} ({{ ops.dokumen_lengkap }}/{{ ops.jumlah_batch }})</td><td class="n">100%</td></tr>
+    </table>
+    <p class="catatan-kaki">Susut = (berat loading − berat timbang pelanggan) ÷ berat loading. Berat timbang pelanggan
+    adalah dasar BAST dan invoice. Batch dicatat pada periode sesuai tanggal loading.</p>
+  </div>
+  <div>
+    <table class="data ops pabrik">
+      <tr><th>Pabrik asal</th><th class="n">Batch</th><th class="n">Loading</th><th class="n">Diterima</th><th class="n">Susut</th></tr>
+      {% for p in ops.per_pabrik %}
+      <tr><td class="nama">{{ p.pabrik_asal }}</td><td class="n">{{ p.jumlah_batch }}</td><td class="n">{{ p.loading_t|angka(1) }}</td>
+          <td class="n">{{ p.diterima_t|angka(1) }}</td><td class="n {% if p.susut > STANDAR_SUSUT %}melebihi{% endif %}">{{ p.susut|persen(2) }}</td></tr>
+      {% endfor %}
+      <tr class="total"><td>Total</td><td class="n">{{ ops.jumlah_batch }}</td><td class="n">{{ ops.tonase_loading_t|angka(1) }}</td>
+          <td class="n">{{ ops.tonase_terkirim_t|angka(1) }}</td><td class="n">{{ ops.susut|persen(2) }}</td></tr>
+    </table>
+    <p class="catatan-kaki">Tonase dalam ton. Nama pabrik mitra disamarkan.</p>
+  </div>
+</div>
+
+{# ============================ 3. KEUANGAN ============================ #}
+<h2 class="bagian"><span class="no">3</span>Keuangan</h2>
+<div class="dua-kolom">
+  <div>
+    <table class="data">
+      <tr><th>Laba kotor periode ini</th><th class="n">Rupiah</th><th class="n">Rp/kg</th></tr>
+      <tr><td>Pendapatan<span class="baris2">berat pelanggan × harga jual</span></td><td class="n">{{ keu.pendapatan|rupiah }}</td><td class="n">{{ (keu.pendapatan / (ops.tonase_terkirim_t * 1000))|angka(0) }}</td></tr>
+      <tr><td>Biaya cangkang<span class="baris2">berat loading × harga beli</span></td><td class="n">−{{ keu.biaya_cangkang|rupiah }}</td><td class="n">{{ (keu.biaya_cangkang / (ops.tonase_terkirim_t * 1000))|angka(0) }}</td></tr>
+      <tr><td>Biaya logistik<span class="baris2">per batch, Sumatera → Jawa</span></td><td class="n">−{{ keu.biaya_logistik|rupiah }}</td><td class="n">{{ (keu.biaya_logistik / (ops.tonase_terkirim_t * 1000))|angka(0) }}</td></tr>
+      <tr class="total"><td>Laba kotor</td><td class="n">{{ keu.laba_kotor|rupiah }}</td><td class="n">{{ (keu.laba_kotor / (ops.tonase_terkirim_t * 1000))|angka(0) }}</td></tr>
+      <tr><td>Margin kotor</td><td class="n">{{ keu.margin_kotor|persen(1) }}</td><td class="n"></td></tr>
+    </table>
+    <p class="catatan-kaki">Rp/kg dihitung per kg cangkang yang diterima pelanggan. Laba kotor belum dikurangi
+    biaya overhead kantor, pajak, dan biaya keuangan.</p>
+  </div>
+  <div>
+    <table class="data">
+      <tr><th>Rasio</th><th class="n">Nilai</th></tr>
+      <tr><td>Modal kerja</td><td class="n">{{ keu.modal_kerja|rupiah }}</td></tr>
+      <tr><td>ROIC per 30 hari<br><span class="redup kecil">laba kotor ÷ modal kerja</span></td><td class="n">{{ keu.roic|persen(1) }}</td></tr>
+      <tr><td>Kewajiban bagi hasil periode ini<br><span class="redup kecil">{{ porsi_teks }} × pokok, per 30 hari</span></td><td class="n">{{ keu.bagi_hasil|rupiah }}</td></tr>
+      <tr class="total"><td>Rasio cakupan investor<br><span class="redup kecil" style="font-weight:400">laba kotor ÷ bagi hasil</span></td><td class="n">{{ keu.cakupan|kali }}</td></tr>
+    </table>
+    <h3 class="sub">Penagihan ke maincon (per {{ per_tanggal|tanggal_pendek }})</h3>
+    <table class="data">
+      <tr><td>Invoice sudah dibayar maincon</td><td class="n">{{ keu.invoice_lunas }} dari {{ keu.invoice_total }} batch</td></tr>
+      <tr><td>Nilai sudah diterima</td><td class="n">{{ keu.pendapatan_lunas|rupiah }}</td></tr>
+      <tr><td>Piutang berjalan</td><td class="n">{{ keu.piutang_berjalan|rupiah }}</td></tr>
+      <tr><td>Rata-rata loading → dibayar maincon</td><td class="n">{% if keu.rata_hari_bayar_maincon is not none %}{{ keu.rata_hari_bayar_maincon|angka(0) }} hari{% else %}—{% endif %}</td></tr>
+    </table>
+  </div>
+</div>
+
+{# ============================ 4. BAGI HASIL ============================ #}
+<h2 class="bagian mulai-halaman"><span class="no">4</span>Bagi Hasil</h2>
+<p>Bagi hasil = {{ porsi_teks }} × pokok {{ investor.pokok_investasi|rupiah }} =
+<strong>{{ jp.bagi_hasil|rupiah }} per periode 30 hari</strong>, dihitung dan dibayar per periode — tidak bergantung pada jumlah batch
+atau siklus truk. Hari ke-0 = {{ investor.tanggal_dana_diterima|tanggal }} (tanggal dana diterima). Jatuh tempo setiap hari ke-30, 60, 90 …
+{{ 30 * investor.jumlah_periode }}; masa tenggang 7 hari (batas hari ke-37, 67, 97 … {{ 30 * investor.jumlah_periode + 7 }}).
+Periode ke-{{ investor.jumlah_periode }} juga mengembalikan seluruh pokok.</p>
+
+<table class="data bh">
+  <tr>
+    <th>Periode</th><th>Jatuh tempo</th><th>Batas masa tenggang</th><th class="n">Jumlah</th><th>Tanggal bayar</th><th>Status</th>
+  </tr>
+  {% for b in baris_bagi_hasil %}
+  {% set j = b.jadwal %}
+  <tr class="{% if b.sorot %}sorot{% endif %}">
+    <td>{{ j.periode }}{% if b.sorot %}<span class="baris2">laporan ini</span>{% endif %}</td>
+    <td>{{ j.jatuh_tempo|tanggal_pendek }}<span class="baris2">hari ke-{{ j.hari_jatuh_tempo }}</span></td>
+    <td>{{ j.tenggat|tanggal_pendek }}<span class="baris2">hari ke-{{ j.hari_tenggat }}</span></td>
+    <td class="n">{{ j.bagi_hasil|rupiah }}{% if j.pengembalian_pokok %}<br><span class="kecil">+ pokok {{ j.pengembalian_pokok|rupiah }}</span>{% endif %}</td>
+    <td>{% if b.tanggal_bayar %}{{ b.tanggal_bayar|tanggal_pendek }}<span class="baris2">hari ke-{{ b.hari_bayar }}</span>{% else %}—{% endif %}</td>
+    <td>{{ badge(b) }}</td>
+  </tr>
+  {% endfor %}
+  <tr class="total">
+    <td colspan="3">Total kewajiban {{ investor.jumlah_periode }} periode (bagi hasil + pokok)</td>
+    <td class="n">{{ ringkas_bh.total_kewajiban|rupiah }}</td><td colspan="2"></td>
+  </tr>
+</table>
+
+<div class="dua-kolom" style="margin-top:8px">
+  <table class="data">
+    <tr><th colspan="2">Posisi per {{ per_tanggal|tanggal }}</th></tr>
+    <tr><td>Sudah dibayar</td><td class="n">{{ ringkas_bh.dibayar|rupiah }}</td></tr>
+    <tr><td>Periode lunas</td><td class="n">{{ ringkas_bh.periode_lunas }} dari {{ ringkas_bh.jumlah_periode }}</td></tr>
+    <tr><td>Tepat waktu · masa tenggang · terlambat</td><td class="n">{{ ringkas_bh.per_status["Tepat waktu"] }} · {{ ringkas_bh.per_status["Masa tenggang"] }} · {{ ringkas_bh.per_status["Terlambat"] }}</td></tr>
+    <tr><td>Sisa kewajiban (termasuk pokok)</td><td class="n">{{ ringkas_bh.sisa|rupiah }}</td></tr>
+  </table>
+  <div class="kotak kecil">
+    <h3>Arti status</h3>
+    <ul>
+      <li><strong>Tepat waktu</strong>: dibayar paling lambat pada tanggal jatuh tempo (hari ke-30 periode).</li>
+      <li><strong>Masa tenggang</strong>: dibayar pada hari ke-31 s.d. 37 periode.</li>
+      <li><strong>Terlambat</strong>: dibayar setelah batas masa tenggang.</li>
+      <li><strong>Dijadwalkan</strong>: belum jatuh tempo per tanggal laporan.</li>
+    </ul>
+  </div>
+</div>
+
+{# ============================ 5. DAMPAK LINGKUNGAN ============================ #}
+<h2 class="bagian"><span class="no">5</span>Dampak Lingkungan <span class="estimasi">Estimasi</span></h2>
+<p>Cangkang sawit dari pabrik mitra di Sumatera Selatan menggantikan batu bara di boiler industri pelanggan di Jawa Barat.
+Seluruh angka dampak di bawah adalah <strong>estimasi</strong> berdasarkan asumsi yang tercantum pada tabel perhitungan.</p>
+
+<div class="kartu-baris">
+  <div class="kartu"><div class="label">Batu bara digantikan</div><div class="nilai">{{ dampak.batu_bara_t|angka(0) }}<span class="satuan">ton</span></div><div class="ket">estimasi</div></div>
+  <div class="kartu"><div class="label">CO<sub>2</sub> fosil dihindari (bersih)</div><div class="nilai">{{ dampak.co2_bersih_t|angka(0) }}<span class="satuan">ton</span></div><div class="ket">estimasi, setelah emisi angkutan</div></div>
+  <div class="kartu"><div class="label">SO<sub>2</sub> dihindari</div><div class="nilai">{{ dampak.so2_t|angka(1) }}<span class="satuan">ton</span></div><div class="ket">estimasi, di boiler pelanggan</div></div>
+  <div class="kartu"><div class="label">Hemat energi pelanggan</div><div class="nilai">{{ dampak.penghematan_rp|rupiah_ringkas }}</div><div class="ket">estimasi</div></div>
+</div>
+
+<div class="dua-kolom">
+  <table class="data ops">
+    <tr><th>Indikator (estimasi)</th><th class="n">Seluruh operasi</th><th class="n">Porsi investor<span class="baris2" style="color:#fff">{{ investor.porsi_dampak|persen(1) }}</span></th></tr>
+    <tr><td class="nama">Cangkang termanfaatkan</td><td class="n">{{ ton(dampak.tonase_cangkang_t) }}</td><td class="n">{{ ton(dampak_porsi.tonase_cangkang_t) }}</td></tr>
+    <tr><td class="nama">Batu bara digantikan</td><td class="n">{{ ton(dampak.batu_bara_t) }}</td><td class="n">{{ ton(dampak_porsi.batu_bara_t) }}</td></tr>
+    <tr><td class="nama">CO<sub>2</sub> fosil dihindari (bersih)</td><td class="n">{{ ton(dampak.co2_bersih_t) }}</td><td class="n">{{ ton(dampak_porsi.co2_bersih_t) }}</td></tr>
+    <tr><td class="nama">SO<sub>2</sub> dihindari</td><td class="n">{{ ton(dampak.so2_t) }}</td><td class="n">{{ ton(dampak_porsi.so2_t) }}</td></tr>
+    <tr><td class="nama">Hemat energi pelanggan</td><td class="n">{{ dampak.penghematan_rp|rupiah_ringkas }}</td><td class="n">{{ dampak_porsi.penghematan_rp|rupiah_ringkas }}</td></tr>
+  </table>
+  <div class="grafik-wadah tetap-utuh" style="margin-top:0">
+    <div class="judul-grafik">CO<sub>2</sub> fosil bersih dihindari per periode</div>
+    <div class="ket-grafik">Ton, estimasi. Periode laporan ini ditandai warna marun.</div>
+    {{ grafik_co2 }}
+  </div>
+</div>
+<p class="catatan-kaki">Porsi investor = pokok investasi ÷ total modal kerja ({{ investor.pokok_investasi|rupiah_ringkas }} ÷ {{ investor.modal_kerja_total|rupiah_ringkas }}).</p>
+
+<h3 class="sub">Perhitungan dampak (seluruh operasi)</h3>
+<table class="data rumus tetap-utuh">
+  <tr><th>No</th><th>Langkah</th><th>Rumus</th><th>Perhitungan</th><th class="n">Hasil</th></tr>
+  <tr><td>1</td><td>Cangkang diterima pelanggan</td><td class="rumus">Σ berat timbang pelanggan</td><td>{{ ops.jumlah_batch }} batch</td><td class="n">{{ ton(dampak.tonase_cangkang_t) }}</td></tr>
+  <tr><td>2</td><td>Batu bara digantikan</td><td class="rumus">cangkang × 4.000 ÷ 4.200</td><td>{{ dampak.tonase_cangkang_t|angka(1) }} × 4.000 ÷ 4.200 kcal/kg</td><td class="n">{{ ton(dampak.batu_bara_t) }}</td></tr>
+  <tr><td>3</td><td>CO<sub>2</sub> fosil dihindari (kotor)</td><td class="rumus">batu bara × 1,69</td><td>{{ dampak.batu_bara_t|angka(1) }} × 1,69 t CO<sub>2</sub>/t (IPCC 2006, 96,1 kg CO<sub>2</sub>/GJ)</td><td class="n">{{ ton(dampak.co2_fosil_kotor_t) }}</td></tr>
+  <tr><td>4</td><td>Emisi angkutan truk</td><td class="rumus">cangkang × 750 × 0,08 ÷ 1.000</td><td>{{ dampak.tonase_cangkang_t|angka(1) }} t × 750 km × 0,08 kg CO<sub>2</sub>/ton-km</td><td class="n">−{{ ton(dampak.co2_angkutan_t) }}</td></tr>
+  <tr class="total"><td>5</td><td>CO<sub>2</sub> fosil dihindari (bersih)</td><td class="rumus">(3) − (4)</td><td></td><td class="n">{{ ton(dampak.co2_bersih_t) }}</td></tr>
+  <tr><td>6</td><td>SO<sub>2</sub> dihindari</td><td class="rumus">batu bara × 0,004 × 2 − cangkang × 0,001 × 2</td><td>{{ dampak.batu_bara_t|angka(1) }} × 0,008 − {{ dampak.tonase_cangkang_t|angka(1) }} × 0,002</td><td class="n">{{ ton(dampak.so2_t) }}</td></tr>
+  <tr><td>7</td><td>Penghematan energi pelanggan</td><td class="rumus">batu bara × 4,2 Gcal × (Rp357.000 − Rp300.000)</td><td>{{ dampak.batu_bara_t|angka(1) }} × 4,2 × Rp57.000/Gcal</td><td class="n">{{ dampak.penghematan_rp|rupiah }}</td></tr>
+</table>
+<p class="catatan-kaki">Asumsi: nilai kalor cangkang ±4.000 kcal/kg, batu bara ICI-4 4.200 kcal/kg; faktor emisi batu bara 96,1 kg CO<sub>2</sub>/GJ
+(IPCC 2006); jarak angkut ±750 km dengan 0,08 kg CO<sub>2</sub>/ton-km; kadar sulfur batu bara 0,4% dan cangkang 0,1% (faktor 2 = konversi S → SO<sub>2</sub>);
+harga energi batu bara Rp357.000/Gcal dan cangkang Rp300.000/Gcal.
+<strong>Karbon biogenik:</strong> pembakaran cangkang tetap melepaskan CO<sub>2</sub>, tetapi karbonnya biogenik — berasal dari siklus karbon
+tanaman sawit, bukan dari cadangan fosil — sehingga dihitung terpisah dari CO<sub>2</sub> fosil. Emisi fosil dari angkutan truk sudah dikurangkan.</p>
+
+<div class="tetap-utuh">
+<div class="ttd">
+  <div><div>Direktur Utama</div><div class="garis-ttd"></div><strong>[Nama Direktur Utama]</strong></div>
+  <div><div>Direktur Keuangan</div><div class="garis-ttd"></div><strong>[Nama Direktur Keuangan]</strong></div>
+</div>
+{% if investor.mode_contoh %}<p class="penafian">Contoh data; bukan laporan resmi. Proyeksi dan dampak adalah estimasi.</p>{% endif %}
+</div>
+
+{# ============================ 6. DOKUMEN BATCH ============================ #}
+<h2 class="bagian mulai-halaman"><span class="no">6</span>Dokumen Batch</h2>
+<p>{{ ops.dokumen_lengkap }} dari {{ ops.jumlah_batch }} batch memiliki dokumen lengkap (BAP loading, BAST, invoice).
+{{ keu.invoice_lunas }} invoice sudah dibayar maincon per {{ per_tanggal|tanggal }}.</p>
+<table class="data batch">
+  <thead>
+    <tr><th class="n">No</th><th>Batch</th><th>Loading</th><th>Pabrik asal</th><th class="n">Muat kg</th><th class="n">Terima kg</th>
+        <th class="n">Susut</th><th>No. invoice</th><th>Dibayar</th><th>Dok.</th></tr>
+  </thead>
+  <tbody>
+  {% for b in hasil.batches %}
+    <tr>
+      <td class="n">{{ loop.index }}</td><td>{{ b.batch_id }}</td><td>{{ b.tanggal_loading|tanggal_pendek(false) }}</td><td class="pabrik">{{ b.pabrik_asal }}</td>
+      <td class="n">{{ b.berat_loading_kg|angka(0) }}</td><td class="n">{{ b.berat_timbang_customer_kg|angka(0) }}</td>
+      <td class="n {% if b.susut > STANDAR_SUSUT %}melebihi{% endif %}">{{ b.susut|persen(2) }}</td>
+      <td>{{ b.no_invoice or "—" }}</td>
+      <td>{% if b.lunas_per(per_tanggal) %}{{ b.tanggal_bayar_maincon|tanggal_pendek(false) }}{% else %}<span class="redup">belum</span>{% endif %}</td>
+      <td>{% if b.dokumen_lengkap %}<span class="cek">✓</span>{% else %}<span class="silang">✗ belum</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+    <tr class="total">
+      <td colspan="4">Total periode ke-{{ jp.periode }}</td><td class="n">{{ (ops.tonase_loading_t * 1000)|angka(0) }}</td>
+      <td class="n">{{ (ops.tonase_terkirim_t * 1000)|angka(0) }}</td><td class="n">{{ ops.susut|persen(2) }}</td>
+      <td colspan="2">{{ keu.invoice_lunas }}/{{ keu.invoice_total }} dibayar</td><td>{{ ops.dokumen_lengkap }}/{{ ops.jumlah_batch }}</td>
+    </tr>
+  </tbody>
+</table>
+<p class="catatan-kaki">Muat = berat loading di pabrik mitra; Terima = berat timbang pelanggan; Dibayar = tanggal invoice dibayar maincon
+(kosong = belum per tanggal laporan); Dok. ✓ = dokumen lengkap. Susut di atas standar 1% ditandai marun. Dokumen lengkap = BAP loading (3 pihak), tiket timbang, BAST di pabrik
+pelanggan, dan invoice. Dokumen pendukung (BAP, BAST, invoice, bukti bayar maincon, bukti transfer bagi hasil, mutasi rekening dana investor)
+tersedia atas permintaan.</p>
+
+</main>
+</body>
+</html>

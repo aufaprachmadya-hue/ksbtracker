@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Investor Periode ke-1 · PT Kita Sukses Bersama</title>
+<style>
+/* Shared look for the report and the dashboard. Brand colours: green #2F5236 / #4E7A53,
+   gold #E2B928, maroon #8A3B32. */
+:root {
+  --hijau-tua: #2F5236;
+  --hijau: #4E7A53;
+  --hijau-muda: #E5EDE4;
+  --hijau-pucat: #F4F7F3;
+  --emas: #E2B928;
+  --emas-muda: #FBF2D3;
+  --emas-teks: #6B5300;
+  --marun: #8A3B32;
+  --marun-muda: #F6E5E2;
+  --teks: #1F2A20;
+  --teks-2: #5F6B60;
+  --garis: #DCE3DA;
+  --abu-muda: #F1F3F0;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, "Liberation Serif", serif;
+  --sans: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Liberation Sans", "DejaVu Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+html { color: var(--teks); font-family: var(--sans); }
+body { margin: 0; line-height: 1.45; }
+h1, h2, h3 { font-family: var(--serif); color: var(--hijau-tua); margin: 0; }
+p { margin: 0 0 .6em; }
+sub { font-size: .72em; vertical-align: -.25em; line-height: 0; }
+.angka, td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.redup { color: var(--teks-2); }
+.kecil { font-size: .86em; }
+
+/* Logo mark (text only; replace with the official logo file if desired). */
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-ksb {
+  display: inline-block; background: var(--hijau-tua); color: #fff; font-weight: 800;
+  letter-spacing: .04em; border-radius: 8px; padding: 9px 10px; font-size: 15px;
+  border-bottom: 3px solid var(--emas);
+}
+.logo-teks strong { display: block; white-space: nowrap; color: var(--hijau-tua); font-size: 13px; letter-spacing: .02em; }
+.logo-teks small { display: block; white-space: nowrap; color: var(--teks-2); font-size: 8.5px; letter-spacing: .08em; }
+
+/* Tables */
+table.data { width: 100%; border-collapse: collapse; }
+table.data th {
+  background: var(--hijau-tua); color: #fff; font-weight: 600; text-align: left;
+  padding: 6px 8px; font-size: .92em;
+}
+table.data td { padding: 5px 8px; border-bottom: 1px solid var(--garis); vertical-align: top; }
+table.data tr.total td { font-weight: 700; background: var(--hijau-muda); border-bottom: 0; }
+table.data tr.sorot td { background: var(--emas-muda); }
+table.data td.label { color: var(--teks); }
+
+/* Status badges: icon + label, never colour alone. */
+.badge {
+  display: inline-block; padding: 1px 8px 1px 6px; border-radius: 10px; font-size: .9em;
+  font-weight: 600; white-space: nowrap; border: 1px solid transparent;
+}
+.badge .ikon { display: inline-block; width: 1em; text-align: center; font-family: "DejaVu Sans", "Segoe UI Symbol", var(--sans); }
+.badge.ok { background: var(--hijau-muda); color: var(--hijau-tua); border-color: #C5D6C4; }
+.badge.tenggang { background: var(--emas-muda); color: var(--emas-teks); border-color: var(--emas); }
+.badge.telat { background: var(--marun-muda); color: var(--marun); border-color: #DDB3AC; }
+.badge.jadwal { background: var(--abu-muda); color: var(--teks-2); border-color: var(--garis); }
+.cek { color: var(--hijau); font-weight: 700; }
+.silang { color: var(--marun); font-weight: 700; }
+.melebihi { color: var(--marun); font-weight: 600; }
+
+/* Stat cards */
+.kartu-baris { display: flex; gap: 8px; margin: 10px 0 12px; }
+.kartu {
+  flex: 1 1 0; background: var(--hijau-tua); color: #fff; padding: 10px 12px 11px; border-radius: 3px;
+  min-width: 0;
+}
+.kartu:nth-child(2) { background: #3E6845; }
+.kartu:nth-child(3) { background: var(--hijau); }
+.kartu:nth-child(4) { background: #557A59; }
+.kartu .label { font-size: .74em; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; opacity: .92; }
+.kartu .nilai { font-size: 1.85em; font-weight: 700; line-height: 1.15; margin-top: 3px; white-space: nowrap; }
+.kartu .satuan { color: var(--emas); font-size: .55em; font-weight: 700; margin-left: 3px; }
+.kartu .ket { font-size: .78em; opacity: .9; margin-top: 2px; }
+.kartu .badge { margin-top: 4px; }
+
+.catatan-kaki { font-size: .8em; color: var(--teks-2); margin-top: 5px; }
+.kotak {
+  border: 1px solid var(--garis); background: var(--hijau-pucat); padding: 8px 12px; border-radius: 3px;
+}
+.kotak h3 { font-size: 1.05em; margin-bottom: 4px; }
+.kotak ul { margin: 0; padding-left: 1.1em; }
+.estimasi {
+  display: inline-block; font-size: .68em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--emas-teks); background: var(--emas-muda); border: 1px solid var(--emas); border-radius: 3px;
+  padding: 0 5px; vertical-align: middle;
+}/* Period report: A4 pages for the PDF, a paper-like column on screen. */
+@page {
+  size: A4;
+  margin: 17mm 14mm 17mm 14mm;
+  @bottom-left { content: element(kaki); }
+  @bottom-right { content: "Hal. " counter(page) " dari " counter(pages); font-family: var(--sans); font-size: 7.5pt; color: #5F6B60; }
+  @top-left { content: element(kepala); }
+}
+@page :first { @top-left { content: none; } }
+
+body.laporan { font-size: 9.2pt; background: #E9EDE8; }
+.kaki-teks, .kepala-teks { font-family: var(--sans); font-size: 7.5pt; color: #5F6B60; white-space: nowrap; }
+.kaki-teks { position: running(kaki); }
+.kepala-teks { position: running(kepala); }
+
+.kertas { max-width: 210mm; margin: 0 auto; background: #fff; padding: 14mm 14mm 16mm; }
+@media print {
+  body.laporan { background: #fff; }
+  .kertas { max-width: none; padding: 0; margin: 0; }
+  .pita-contoh { display: none; }
+}
+@media screen {
+  .watermark, .kaki-teks, .kepala-teks { display: none; }
+}
+
+.pita-contoh {
+  max-width: 210mm; margin: 0 auto; background: var(--marun); color: #fff; text-align: center;
+  font-weight: 600; font-size: 9pt; padding: 6px 10px;
+}
+.watermark {
+  position: fixed; top: 105mm; left: 0; right: 0; text-align: center; transform: rotate(-35deg);
+  font-family: var(--serif); font-size: 120pt; font-weight: 700; letter-spacing: .12em;
+  color: rgba(138, 59, 50, .07); z-index: 5;
+}
+
+.kop { display: flex; justify-content: space-between; align-items: center; border-bottom: 2.5px solid var(--hijau-tua); padding-bottom: 8px; }
+.kop-meta { text-align: right; font-size: 8.4pt; color: var(--teks-2); }
+.judul { text-align: center; margin: 14px 0 10px; }
+.judul .supra { letter-spacing: .22em; font-size: 8.5pt; color: var(--teks-2); margin-bottom: 2px; }
+.judul h1 { font-size: 23pt; letter-spacing: .01em; text-transform: uppercase; }
+.judul .sub { color: var(--teks-2); margin-top: 2px; }
+.judul .garis-emas { width: 70px; height: 3px; background: var(--emas); margin: 6px auto 0; }
+
+table.identitas { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+table.identitas td { padding: 3px 4px; border-bottom: 1px dashed var(--garis); }
+table.identitas td.k { font-weight: 700; width: 15%; white-space: nowrap; }
+table.identitas td.v { width: 35%; }
+
+h2.bagian {
+  background: var(--hijau); color: #fff; font-size: 13pt; padding: 5px 10px 6px; margin: 16px 0 8px;
+  break-after: avoid; page-break-after: avoid;
+}
+h2.bagian .no { color: var(--emas); margin-right: 6px; }
+h3.sub { font-size: 10.5pt; margin: 10px 0 5px; break-after: avoid; }
+.dua-kolom { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.dua-kolom.lebar-kiri { grid-template-columns: 45fr 55fr; }
+.tetap-utuh { break-inside: avoid; page-break-inside: avoid; }
+.mulai-halaman { break-before: page; page-break-before: always; }
+
+ul.poin { margin: 4px 0 0; padding-left: 1.15em; }
+ul.poin li { margin-bottom: 2px; }
+
+table.bh td, table.bh th { font-size: 8.6pt; padding: 4px 6px; }
+table.batch { font-size: 7.2pt; }
+table.batch th, table.batch td { padding: 2.5px 4px; white-space: nowrap; }
+table.batch td.pabrik { white-space: normal; }
+table.batch thead { display: table-header-group; }
+table.batch tr { break-inside: avoid; }
+table.rumus td { font-size: 8.6pt; }
+table.rumus td.rumus { font-family: "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 7.8pt; color: #33443A; }
+
+.grafik-wadah { border: 1px solid var(--garis); padding: 8px 10px 4px; border-radius: 3px; margin-top: 8px; }
+.grafik-wadah .judul-grafik { font-weight: 600; font-size: 9pt; }
+.grafik-wadah .ket-grafik { font-size: 7.8pt; color: var(--teks-2); }
+svg.grafik { display: block; width: 100%; height: auto; }
+
+.ttd { display: flex; justify-content: space-around; margin-top: 18px; text-align: center; break-inside: avoid; }
+.ttd .garis-ttd { width: 62mm; border-bottom: 1px solid var(--teks); height: 16mm; margin: 0 auto 4px; }
+.penafian { font-size: 8pt; font-weight: 600; color: var(--teks-2); margin-top: 10px; }
+
+table.ops td, table.ops th { font-size: 8.6pt; }
+table.ops td.nama, table.ops td:first-child { white-space: nowrap; }
+table.ops.pabrik td:first-child { white-space: normal; }
+td .baris2, th .baris2 { display: block; font-size: .86em; color: var(--teks-2); }</style>
+</head>
+<body class="laporan">
+<span class="kaki-teks">PT Kita Sukses Bersama · Laporan Investor Periode ke-1 · Contoh data; bukan laporan resmi · Angka dampak adalah estimasi</span>
+<span class="kepala-teks">Laporan Investor · Periode ke-1 (4 Januari – 2 Februari 2027) · Bapak/Ibu [Nama Investor]</span>
+<div class="watermark" aria-hidden="true">CONTOH</div>
+<div class="pita-contoh">CONTOH — Contoh data; bukan laporan resmi. Proyeksi dan dampak adalah estimasi.</div>
+<main class="kertas">
+
+<header class="kop">
+  <div class="logo">
+    <span class="logo-ksb">KSB</span>
+    <span class="logo-teks"><strong>PT KITA SUKSES BERSAMA</strong><small>CANGKANG SAWIT · PALM KERNEL SHELL</small></span>
+  </div>
+  <div class="kop-meta">
+    No. Dokumen: KSB/LBI/2027/P01/[nomor]<br>
+    Disusun per: 10 Februari 2027 (hari ke-37)
+  </div>
+</header>
+
+<div class="judul">
+  <p class="supra">LAPORAN UNTUK INVESTOR</p>
+  <h1>Laporan Periode ke-1</h1>
+  <p class="sub">4 Januari – 2 Februari 2027 · hari ke-0 s.d. hari ke-29 · periode 1 dari 12 (setiap periode = 30 hari)</p>
+  <div class="garis-emas"></div>
+</div>
+
+<table class="identitas">
+  <tr>
+    <td class="k">Kepada Yth.</td><td class="v">: Bapak/Ibu [Nama Investor]</td>
+    <td class="k">Dana diterima</td><td class="v">: 4 Januari 2027 (hari ke-0)</td>
+  </tr>
+  <tr>
+    <td class="k">Pokok investasi</td><td class="v">: Rp1.000.000.000</td>
+    <td class="k">Porsi investor</td><td class="v">: 37,0% dari modal kerja (Rp2,7 miliar)</td>
+  </tr>
+</table>
+
+<h2 class="bagian"><span class="no">1</span>Ringkasan</h2>
+<p>Bapak/Ibu [Nama Investor] yang kami hormati, berikut laporan operasional, keuangan,
+bagi hasil, dan estimasi dampak lingkungan untuk periode ke-1 (4 Januari – 2 Februari 2027).</p>
+
+<div class="kartu-baris">
+  <div class="kartu">
+    <div class="label">Tonase terkirim</div>
+    <div class="nilai">2.606,6<span class="satuan">ton</span></div>
+    <div class="ket">104 batch · berat timbang pelanggan</div>
+  </div>
+  <div class="kartu">
+    <div class="label">Laba kotor</div>
+    <div class="nilai">Rp285,9 juta</div>
+    <div class="ket">9,5× kewajiban bagi hasil</div>
+  </div>
+  <div class="kartu">
+    <div class="label">Bagi hasil periode ini</div>
+    <div class="nilai">Rp30 juta</div>
+    <div class="ket"><span class="badge ok"><span class="ikon" aria-hidden="true">✓</span> Tepat waktu</span></div>
+  </div>
+  <div class="kartu">
+    <div class="label">CO<sub>2</sub> fosil dihindari</div>
+    <div class="nilai">4.039<span class="satuan">ton</span></div>
+    <div class="ket">estimasi, bersih setelah angkutan</div>
+  </div>
+</div>
+
+<h3 class="sub">Poin utama</h3>
+<ul class="poin">
+  <li>Pengiriman 2.606,6&nbsp;t cangkang dalam 104 batch (rata-rata 25,1&nbsp;t per batch);
+      susut timbang 0,85%, sesuai standar ≤ 1%.</li>
+  <li>Laba kotor Rp285.920.100 (margin 9,1%); ROIC 10,6% per 30 hari;
+      laba kotor setara 9,5× kewajiban bagi hasil periode ini.</li>
+  <li>Bagi hasil periode ke-1 sebesar Rp30.000.000:
+dibayar 3 Februari 2027 (hari ke-30), status <strong>Tepat waktu</strong>.
+</li>
+  <li>Dokumen lengkap (BAP, BAST, invoice) untuk 101 dari 104 batch (97%).</li>
+  <li>Bagi hasil berikutnya: periode ke-2, jatuh tempo 5 Maret 2027 (hari ke-60).</li>
+</ul>
+
+<div class="dua-kolom tetap-utuh" style="margin-top:10px">
+<div class="kotak"><h3>Catatan periode ini</h3><ul><li>Operasi pertama dengan dana investor; pengiriman berjalan dari 6 PKS mitra di Sumatera Selatan.</li><li>Dua batch menunggu revisi BAST dari pelanggan; invoice ditagihkan setelah BAST lengkap.</li></ul></div><div class="kotak"><h3>Rencana periode berikutnya</h3><ul><li>Mempertahankan volume sekitar 2.600 ton per 30 hari.</li><li>Menyelesaikan BAST yang tertunda.</li></ul></div></div>
+
+<h2 class="bagian mulai-halaman"><span class="no">2</span>Operasional</h2>
+<div class="dua-kolom lebar-kiri">
+  <div>
+    <table class="data ops">
+      <tr><th>Indikator</th><th class="n">Periode ini</th><th class="n">Standar</th></tr>
+      <tr><td>Jumlah batch</td><td class="n">104</td><td class="n">—</td></tr>
+      <tr><td>Tonase loading</td><td class="n">2.628,9&nbsp;t</td><td class="n">—</td></tr>
+      <tr><td>Tonase diterima pelanggan</td><td class="n">2.606,6&nbsp;t</td><td class="n">—</td></tr>
+      <tr><td>Rata-rata per batch</td><td class="n">25,06&nbsp;t</td><td class="n">—</td></tr>
+      <tr><td>Susut timbang</td>
+          <td class="n ">0,85%
+<span class="cek">✓</span></td>
+          <td class="n">≤ 1%</td></tr>
+      <tr><td>Batch susut &gt; 1%</td><td class="n">17 dari 104</td><td class="n">—</td></tr>
+      <tr><td>Dokumen lengkap</td><td class="n">97,1% (101/104)</td><td class="n">100%</td></tr>
+    </table>
+    <p class="catatan-kaki">Susut = (berat loading − berat timbang pelanggan) ÷ berat loading. Berat timbang pelanggan
+    adalah dasar BAST dan invoice. Batch dicatat pada periode sesuai tanggal loading.</p>
+  </div>
+  <div>
+    <table class="data ops pabrik">
+      <tr><th>Pabrik asal</th><th class="n">Batch</th><th class="n">Loading</th><th class="n">Diterima</th><th class="n">Susut</th></tr>
+      <tr><td class="nama">PKS Mitra 1 (Muara Enim)</td><td class="n">30</td><td class="n">759,2</td>
+          <td class="n">752,9</td><td class="n ">0,83%</td></tr>
+      <tr><td class="nama">PKS Mitra 2 (OKI)</td><td class="n">18</td><td class="n">453,6</td>
+          <td class="n">449,7</td><td class="n ">0,85%</td></tr>
+      <tr><td class="nama">PKS Mitra 3 (Banyuasin)</td><td class="n">16</td><td class="n">407,7</td>
+          <td class="n">404,4</td><td class="n ">0,80%</td></tr>
+      <tr><td class="nama">PKS Mitra 4 (Lahat)</td><td class="n">15</td><td class="n">376,4</td>
+          <td class="n">372,8</td><td class="n ">0,95%</td></tr>
+      <tr><td class="nama">PKS Mitra 5 (Musi Banyuasin)</td><td class="n">19</td><td class="n">481,0</td>
+          <td class="n">476,8</td><td class="n ">0,86%</td></tr>
+      <tr><td class="nama">PKS Mitra 6 (PALI)</td><td class="n">6</td><td class="n">151,2</td>
+          <td class="n">150,0</td><td class="n ">0,76%</td></tr>
+      <tr class="total"><td>Total</td><td class="n">104</td><td class="n">2.628,9</td>
+          <td class="n">2.606,6</td><td class="n">0,85%</td></tr>
+    </table>
+    <p class="catatan-kaki">Tonase dalam ton. Nama pabrik mitra disamarkan.</p>
+  </div>
+</div>
+
+<h2 class="bagian"><span class="no">3</span>Keuangan</h2>
+<div class="dua-kolom">
+  <div>
+    <table class="data">
+      <tr><th>Laba kotor periode ini</th><th class="n">Rupiah</th><th class="n">Rp/kg</th></tr>
+      <tr><td>Pendapatan<span class="baris2">berat pelanggan × harga jual</span></td><td class="n">Rp3.127.968.000</td><td class="n">1.200</td></tr>
+      <tr><td>Biaya cangkang<span class="baris2">berat loading × harga beli</span></td><td class="n">−Rp1.840.307.900</td><td class="n">706</td></tr>
+      <tr><td>Biaya logistik<span class="baris2">per batch, Sumatera → Jawa</span></td><td class="n">−Rp1.001.740.000</td><td class="n">384</td></tr>
+      <tr class="total"><td>Laba kotor</td><td class="n">Rp285.920.100</td><td class="n">110</td></tr>
+      <tr><td>Margin kotor</td><td class="n">9,1%</td><td class="n"></td></tr>
+    </table>
+    <p class="catatan-kaki">Rp/kg dihitung per kg cangkang yang diterima pelanggan. Laba kotor belum dikurangi
+    biaya overhead kantor, pajak, dan biaya keuangan.</p>
+  </div>
+  <div>
+    <table class="data">
+      <tr><th>Rasio</th><th class="n">Nilai</th></tr>
+      <tr><td>Modal kerja</td><td class="n">Rp2.700.000.000</td></tr>
+      <tr><td>ROIC per 30 hari<br><span class="redup kecil">laba kotor ÷ modal kerja</span></td><td class="n">10,6%</td></tr>
+      <tr><td>Kewajiban bagi hasil periode ini<br><span class="redup kecil">3% × pokok, per 30 hari</span></td><td class="n">Rp30.000.000</td></tr>
+      <tr class="total"><td>Rasio cakupan investor<br><span class="redup kecil" style="font-weight:400">laba kotor ÷ bagi hasil</span></td><td class="n">9,5×</td></tr>
+    </table>
+    <h3 class="sub">Penagihan ke maincon (per 10 Feb 2027)</h3>
+    <table class="data">
+      <tr><td>Invoice sudah dibayar maincon</td><td class="n">44 dari 104 batch</td></tr>
+      <tr><td>Nilai sudah diterima</td><td class="n">Rp1.321.404.000</td></tr>
+      <tr><td>Piutang berjalan</td><td class="n">Rp1.806.564.000</td></tr>
+      <tr><td>Rata-rata loading → dibayar maincon</td><td class="n">24 hari</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2 class="bagian mulai-halaman"><span class="no">4</span>Bagi Hasil</h2>
+<p>Bagi hasil = 3% × pokok Rp1.000.000.000 =
+<strong>Rp30.000.000 per periode 30 hari</strong>, dihitung dan dibayar per periode — tidak bergantung pada jumlah batch
+atau siklus truk. Hari ke-0 = 4 Januari 2027 (tanggal dana diterima). Jatuh tempo setiap hari ke-30, 60, 90 …
+360; masa tenggang 7 hari (batas hari ke-37, 67, 97 … 367).
+Periode ke-12 juga mengembalikan seluruh pokok.</p>
+
+<table class="data bh">
+  <tr>
+    <th>Periode</th><th>Jatuh tempo</th><th>Batas masa tenggang</th><th class="n">Jumlah</th><th>Tanggal bayar</th><th>Status</th>
+  </tr>
+  <tr class="sorot">
+    <td>1<span class="baris2">laporan ini</span></td>
+    <td>3 Feb 2027<span class="baris2">hari ke-30</span></td>
+    <td>10 Feb 2027<span class="baris2">hari ke-37</span></td>
+    <td class="n">Rp30.000.000</td>
+    <td>3 Feb 2027<span class="baris2">hari ke-30</span></td>
+    <td><span class="badge ok"><span class="ikon" aria-hidden="true">✓</span> Tepat waktu</span></td>
+  </tr>
+  <tr class="">
+    <td>2</td>
+    <td>5 Mar 2027<span class="baris2">hari ke-60</span></td>
+    <td>12 Mar 2027<span class="baris2">hari ke-67</span></td>
+    <td class="n">Rp30.000.000</td>
+    <td>—</td>
+    <td><span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span></td>
+  </tr>
+  <tr class="">
+    <td>3</td>
+    <td>4 Apr 2027<span class="baris2">hari ke-90</span></td>
+    <td>11 Apr 2027<span class="baris2">hari ke-97</span></td>
+    <td class="n">Rp30.000.000</td>
+    <td>—</td>
+    <td><span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span></td>
+  </tr>
+  <tr class="">
+    <td>4</td>
+    <td>4 Mei 2027<span class="baris2">hari ke-120</span></td>
+    <td>11 Mei 2027<span class="baris2">hari ke-127</span></td>
+    <td class="n">Rp30.000.000</td>
+    <td>—</td>
+    <td><span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span></td>
+  </tr>
+  <tr class="">
+    <td>5</td>
+    <td>3 Jun 2027<span class="baris2">hari ke-150</span></td>
+    <td>10 Jun 2027<span class="baris2">hari ke-157</span></td>
+    <td class="n">Rp30.000.000</td>
+    <td>—</td>
+    <td><span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span></td>
+  </tr>
+  <tr class="">
+    <td>6</td>
+    <td>3 Jul 2027<span class="baris2">hari ke-180</span></td>
+    <td>10 Jul 2027<span class="baris2">hari ke-187</span></td>
+    <td class="n">Rp30.000.000</td>
+    <td>—</td>
+    <td><span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span></td>
+  </tr>
+  <tr class="">
+    <td>7</td>
+    <td>2 Agu 2027<span class="baris2">hari ke-210</span></td>
+    <td>9 Agu 2027<span class="baris2">hari ke-217</span></td>
+    <td class="n">Rp30.000.000</td>
+    <td>—</td>
+    <td><span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span></td>
+  </tr>
+  <tr class="">
+    <td>8</td>
+    <td>1 Sep 2027<span class="baris2">hari ke-240</span></td>
+    <td>8 Sep 2027<span class="baris2">hari ke-247</span></td>
+    <td class="n">Rp30.000.000</td>
+    <td>—</td>
+    <td><span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span></td>
+  </tr>
+  <tr class="">
+    <td>9</td>
+    <td>1 Okt 2027<span class="baris2">hari ke-270</span></td>
+    <td>8 Okt 2027<span class="baris2">hari ke-277</span></td>
+    <td class="n">Rp30.000.000</td>
+    <td>—</td>
+    <td><span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span></td>
+  </tr>
+  <tr class="">
+    <td>10</td>
+    <td>31 Okt 2027<span class="baris2">hari ke-300</span></td>
+    <td>7 Nov 2027<span class="baris2">hari ke-307</span></td>
+    <td class="n">Rp30.000.000</td>
+    <td>—</td>
+    <td><span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span></td>
+  </tr>
+  <tr class="">
+    <td>11</td>
+    <td>30 Nov 2027<span class="baris2">hari ke-330</span></td>
+    <td>7 Des 2027<span class="baris2">hari ke-337</span></td>
+    <td class="n">Rp30.000.000</td>
+    <td>—</td>
+    <td><span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span></td>
+  </tr>
+  <tr class="">
+    <td>12</td>
+    <td>30 Des 2027<span class="baris2">hari ke-360</span></td>
+    <td>6 Jan 2028<span class="baris2">hari ke-367</span></td>
+    <td class="n">Rp30.000.000<br><span class="kecil">+ pokok Rp1.000.000.000</span></td>
+    <td>—</td>
+    <td><span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span></td>
+  </tr>
+  <tr class="total">
+    <td colspan="3">Total kewajiban 12 periode (bagi hasil + pokok)</td>
+    <td class="n">Rp1.360.000.000</td><td colspan="2"></td>
+  </tr>
+</table>
+
+<div class="dua-kolom" style="margin-top:8px">
+  <table class="data">
+    <tr><th colspan="2">Posisi per 10 Februari 2027</th></tr>
+    <tr><td>Sudah dibayar</td><td class="n">Rp30.000.000</td></tr>
+    <tr><td>Periode lunas</td><td class="n">1 dari 12</td></tr>
+    <tr><td>Tepat waktu · masa tenggang · terlambat</td><td class="n">1 · 0 · 0</td></tr>
+    <tr><td>Sisa kewajiban (termasuk pokok)</td><td class="n">Rp1.330.000.000</td></tr>
+  </table>
+  <div class="kotak kecil">
+    <h3>Arti status</h3>
+    <ul>
+      <li><strong>Tepat waktu</strong>: dibayar paling lambat pada tanggal jatuh tempo (hari ke-30 periode).</li>
+      <li><strong>Masa tenggang</strong>: dibayar pada hari ke-31 s.d. 37 periode.</li>
+      <li><strong>Terlambat</strong>: dibayar setelah batas masa tenggang.</li>
+      <li><strong>Dijadwalkan</strong>: belum jatuh tempo per tanggal laporan.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="bagian"><span class="no">5</span>Dampak Lingkungan <span class="estimasi">Estimasi</span></h2>
+<p>Cangkang sawit dari pabrik mitra di Sumatera Selatan menggantikan batu bara di boiler industri pelanggan di Jawa Barat.
+Seluruh angka dampak di bawah adalah <strong>estimasi</strong> berdasarkan asumsi yang tercantum pada tabel perhitungan.</p>
+
+<div class="kartu-baris">
+  <div class="kartu"><div class="label">Batu bara digantikan</div><div class="nilai">2.483<span class="satuan">ton</span></div><div class="ket">estimasi</div></div>
+  <div class="kartu"><div class="label">CO<sub>2</sub> fosil dihindari (bersih)</div><div class="nilai">4.039<span class="satuan">ton</span></div><div class="ket">estimasi, setelah emisi angkutan</div></div>
+  <div class="kartu"><div class="label">SO<sub>2</sub> dihindari</div><div class="nilai">14,6<span class="satuan">ton</span></div><div class="ket">estimasi, di boiler pelanggan</div></div>
+  <div class="kartu"><div class="label">Hemat energi pelanggan</div><div class="nilai">Rp594,3 juta</div><div class="ket">estimasi</div></div>
+</div>
+
+<div class="dua-kolom">
+  <table class="data ops">
+    <tr><th>Indikator (estimasi)</th><th class="n">Seluruh operasi</th><th class="n">Porsi investor<span class="baris2" style="color:#fff">37,0%</span></th></tr>
+    <tr><td class="nama">Cangkang termanfaatkan</td><td class="n">2.606,6&nbsp;t</td><td class="n">965,4&nbsp;t</td></tr>
+    <tr><td class="nama">Batu bara digantikan</td><td class="n">2.482,5&nbsp;t</td><td class="n">919,4&nbsp;t</td></tr>
+    <tr><td class="nama">CO<sub>2</sub> fosil dihindari (bersih)</td><td class="n">4.039,1&nbsp;t</td><td class="n">1.495,9&nbsp;t</td></tr>
+    <tr><td class="nama">SO<sub>2</sub> dihindari</td><td class="n">14,6&nbsp;t</td><td class="n">5,4&nbsp;t</td></tr>
+    <tr><td class="nama">Hemat energi pelanggan</td><td class="n">Rp594,3 juta</td><td class="n">Rp220,1 juta</td></tr>
+  </table>
+  <div class="grafik-wadah tetap-utuh" style="margin-top:0">
+    <div class="judul-grafik">CO<sub>2</sub> fosil bersih dihindari per periode</div>
+    <div class="ket-grafik">Ton, estimasi. Periode laporan ini ditandai warna marun.</div>
+    <svg class="grafik" viewBox="0 0 360 190" width="100%" preserveAspectRatio="xMidYMid meet" role="group" aria-label="CO2 fosil bersih dihindari per periode, ton, estimasi" font-family="Inter, &#39;Segoe UI&#39;, Roboto, Arial, &#39;Liberation Sans&#39;, sans-serif" xmlns="http://www.w3.org/2000/svg"><text x="54" y="167.5" text-anchor="end" font-size="10.5" fill="#5F6B60">0</text><line x1="62" x2="348" y1="118" y2="118" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="121.5" text-anchor="end" font-size="10.5" fill="#5F6B60">2.000</text><line x1="62" x2="348" y1="72" y2="72" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="75.5" text-anchor="end" font-size="10.5" fill="#5F6B60">4.000</text><line x1="62" x2="348" y1="26" y2="26" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="29.5" text-anchor="end" font-size="10.5" fill="#5F6B60">6.000</text><text x="205" y="180" text-anchor="middle" font-size="10.5" fill="#5F6B60">P1</text><g class="kolom" tabindex="0" role="img" aria-label="Periode 1: 4.039 t CO₂ (estimasi)" data-tip="Periode 1: 4.039 t CO₂ (estimasi)"><rect class="hit" x="63" y="26" width="284" height="138" fill="transparent"/><path class="tanda" d="M193,164 L193,75.1 Q193,71.1 197,71.1 L213,71.1 Q217,71.1 217,75.1 L217,164 Z" fill="#8A3B32"/></g><text x="205" y="65.1" text-anchor="middle" font-size="11" font-weight="600" fill="#1F2A20">4.039 t</text><line x1="62" x2="348" y1="164" y2="164" stroke="#B9C3B8" stroke-width="1"/></svg>
+  </div>
+</div>
+<p class="catatan-kaki">Porsi investor = pokok investasi ÷ total modal kerja (Rp1 miliar ÷ Rp2,7 miliar).</p>
+
+<h3 class="sub">Perhitungan dampak (seluruh operasi)</h3>
+<table class="data rumus tetap-utuh">
+  <tr><th>No</th><th>Langkah</th><th>Rumus</th><th>Perhitungan</th><th class="n">Hasil</th></tr>
+  <tr><td>1</td><td>Cangkang diterima pelanggan</td><td class="rumus">Σ berat timbang pelanggan</td><td>104 batch</td><td class="n">2.606,6&nbsp;t</td></tr>
+  <tr><td>2</td><td>Batu bara digantikan</td><td class="rumus">cangkang × 4.000 ÷ 4.200</td><td>2.606,6 × 4.000 ÷ 4.200 kcal/kg</td><td class="n">2.482,5&nbsp;t</td></tr>
+  <tr><td>3</td><td>CO<sub>2</sub> fosil dihindari (kotor)</td><td class="rumus">batu bara × 1,69</td><td>2.482,5 × 1,69 t CO<sub>2</sub>/t (IPCC 2006, 96,1 kg CO<sub>2</sub>/GJ)</td><td class="n">4.195,4&nbsp;t</td></tr>
+  <tr><td>4</td><td>Emisi angkutan truk</td><td class="rumus">cangkang × 750 × 0,08 ÷ 1.000</td><td>2.606,6 t × 750 km × 0,08 kg CO<sub>2</sub>/ton-km</td><td class="n">−156,4&nbsp;t</td></tr>
+  <tr class="total"><td>5</td><td>CO<sub>2</sub> fosil dihindari (bersih)</td><td class="rumus">(3) − (4)</td><td></td><td class="n">4.039,1&nbsp;t</td></tr>
+  <tr><td>6</td><td>SO<sub>2</sub> dihindari</td><td class="rumus">batu bara × 0,004 × 2 − cangkang × 0,001 × 2</td><td>2.482,5 × 0,008 − 2.606,6 × 0,002</td><td class="n">14,6&nbsp;t</td></tr>
+  <tr><td>7</td><td>Penghematan energi pelanggan</td><td class="rumus">batu bara × 4,2 Gcal × (Rp357.000 − Rp300.000)</td><td>2.482,5 × 4,2 × Rp57.000/Gcal</td><td class="n">Rp594.313.920</td></tr>
+</table>
+<p class="catatan-kaki">Asumsi: nilai kalor cangkang ±4.000 kcal/kg, batu bara ICI-4 4.200 kcal/kg; faktor emisi batu bara 96,1 kg CO<sub>2</sub>/GJ
+(IPCC 2006); jarak angkut ±750 km dengan 0,08 kg CO<sub>2</sub>/ton-km; kadar sulfur batu bara 0,4% dan cangkang 0,1% (faktor 2 = konversi S → SO<sub>2</sub>);
+harga energi batu bara Rp357.000/Gcal dan cangkang Rp300.000/Gcal.
+<strong>Karbon biogenik:</strong> pembakaran cangkang tetap melepaskan CO<sub>2</sub>, tetapi karbonnya biogenik — berasal dari siklus karbon
+tanaman sawit, bukan dari cadangan fosil — sehingga dihitung terpisah dari CO<sub>2</sub> fosil. Emisi fosil dari angkutan truk sudah dikurangkan.</p>
+
+<div class="tetap-utuh">
+<div class="ttd">
+  <div><div>Direktur Utama</div><div class="garis-ttd"></div><strong>[Nama Direktur Utama]</strong></div>
+  <div><div>Direktur Keuangan</div><div class="garis-ttd"></div><strong>[Nama Direktur Keuangan]</strong></div>
+</div>
+<p class="penafian">Contoh data; bukan laporan resmi. Proyeksi dan dampak adalah estimasi.</p></div>
+
+<h2 class="bagian mulai-halaman"><span class="no">6</span>Dokumen Batch</h2>
+<p>101 dari 104 batch memiliki dokumen lengkap (BAP loading, BAST, invoice).
+44 invoice sudah dibayar maincon per 10 Februari 2027.</p>
+<table class="data batch">
+  <thead>
+    <tr><th class="n">No</th><th>Batch</th><th>Loading</th><th>Pabrik asal</th><th class="n">Muat kg</th><th class="n">Terima kg</th>
+        <th class="n">Susut</th><th>No. invoice</th><th>Dibayar</th><th>Dok.</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="n">1</td><td>B270104-01</td><td>4 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.230</td><td class="n">25.010</td>
+      <td class="n ">0,87%</td>
+      <td>CONTOH/INV/2701/0001</td>
+      <td>1 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">2</td><td>B270104-02</td><td>4 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.710</td><td class="n">25.510</td>
+      <td class="n ">0,78%</td>
+      <td>CONTOH/INV/2701/0002</td>
+      <td>3 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">3</td><td>B270104-03</td><td>4 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.010</td><td class="n">24.780</td>
+      <td class="n ">0,92%</td>
+      <td>CONTOH/INV/2701/0003</td>
+      <td>29 Jan</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">4</td><td>B270104-04</td><td>4 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">24.890</td><td class="n">24.670</td>
+      <td class="n ">0,88%</td>
+      <td>CONTOH/INV/2701/0004</td>
+      <td>28 Jan</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">5</td><td>B270105-01</td><td>5 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.770</td><td class="n">25.530</td>
+      <td class="n ">0,93%</td>
+      <td>CONTOH/INV/2701/0005</td>
+      <td>28 Jan</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">6</td><td>B270105-02</td><td>5 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">25.240</td><td class="n">24.960</td>
+      <td class="n melebihi">1,11%</td>
+      <td>CONTOH/INV/2701/0006</td>
+      <td>5 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">7</td><td>B270105-03</td><td>5 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">24.990</td><td class="n">24.780</td>
+      <td class="n ">0,84%</td>
+      <td>CONTOH/INV/2701/0007</td>
+      <td>28 Jan</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">8</td><td>B270106-01</td><td>6 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">25.700</td><td class="n">25.460</td>
+      <td class="n ">0,93%</td>
+      <td>CONTOH/INV/2701/0008</td>
+      <td>26 Jan</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">9</td><td>B270106-02</td><td>6 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">24.940</td><td class="n">24.770</td>
+      <td class="n ">0,68%</td>
+      <td>CONTOH/INV/2701/0009</td>
+      <td>1 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">10</td><td>B270106-03</td><td>6 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">25.290</td><td class="n">25.050</td>
+      <td class="n ">0,95%</td>
+      <td>CONTOH/INV/2701/0010</td>
+      <td>31 Jan</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">11</td><td>B270106-04</td><td>6 Jan</td><td class="pabrik">PKS Mitra 6 (PALI)</td>
+      <td class="n">25.010</td><td class="n">24.840</td>
+      <td class="n ">0,68%</td>
+      <td>CONTOH/INV/2701/0011</td>
+      <td>28 Jan</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">12</td><td>B270107-01</td><td>7 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">26.030</td><td class="n">25.790</td>
+      <td class="n ">0,92%</td>
+      <td>CONTOH/INV/2701/0012</td>
+      <td>1 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">13</td><td>B270107-02</td><td>7 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">24.660</td><td class="n">24.370</td>
+      <td class="n melebihi">1,18%</td>
+      <td>CONTOH/INV/2701/0013</td>
+      <td>4 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">14</td><td>B270107-03</td><td>7 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.150</td><td class="n">24.920</td>
+      <td class="n ">0,91%</td>
+      <td>CONTOH/INV/2701/0014</td>
+      <td>29 Jan</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">15</td><td>B270108-01</td><td>8 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">24.930</td><td class="n">24.670</td>
+      <td class="n melebihi">1,04%</td>
+      <td>CONTOH/INV/2701/0015</td>
+      <td>29 Jan</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">16</td><td>B270108-02</td><td>8 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.080</td><td class="n">24.870</td>
+      <td class="n ">0,84%</td>
+      <td>CONTOH/INV/2701/0016</td>
+      <td>30 Jan</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">17</td><td>B270108-03</td><td>8 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.150</td><td class="n">24.960</td>
+      <td class="n ">0,76%</td>
+      <td>CONTOH/INV/2701/0017</td>
+      <td>5 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">18</td><td>B270108-04</td><td>8 Jan</td><td class="pabrik">PKS Mitra 6 (PALI)</td>
+      <td class="n">25.150</td><td class="n">24.940</td>
+      <td class="n ">0,83%</td>
+      <td>CONTOH/INV/2701/0018</td>
+      <td>1 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">19</td><td>B270109-01</td><td>9 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">25.680</td><td class="n">25.410</td>
+      <td class="n melebihi">1,05%</td>
+      <td>CONTOH/INV/2701/0019</td>
+      <td>1 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">20</td><td>B270109-02</td><td>9 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">24.300</td><td class="n">24.070</td>
+      <td class="n ">0,95%</td>
+      <td>CONTOH/INV/2701/0020</td>
+      <td>4 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">21</td><td>B270109-03</td><td>9 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">24.610</td><td class="n">24.390</td>
+      <td class="n ">0,89%</td>
+      <td>CONTOH/INV/2701/0021</td>
+      <td>5 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">22</td><td>B270110-01</td><td>10 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.430</td><td class="n">25.190</td>
+      <td class="n ">0,94%</td>
+      <td>CONTOH/INV/2701/0022</td>
+      <td>2 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">23</td><td>B270110-02</td><td>10 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.060</td><td class="n">24.840</td>
+      <td class="n ">0,88%</td>
+      <td>CONTOH/INV/2701/0023</td>
+      <td>5 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">24</td><td>B270110-03</td><td>10 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">25.380</td><td class="n">25.070</td>
+      <td class="n melebihi">1,22%</td>
+      <td>CONTOH/INV/2701/0024</td>
+      <td>4 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">25</td><td>B270110-04</td><td>10 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.550</td><td class="n">25.370</td>
+      <td class="n ">0,70%</td>
+      <td>CONTOH/INV/2701/0025</td>
+      <td>4 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">26</td><td>B270111-01</td><td>11 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">25.120</td><td class="n">24.930</td>
+      <td class="n ">0,76%</td>
+      <td>CONTOH/INV/2701/0026</td>
+      <td>31 Jan</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">27</td><td>B270111-02</td><td>11 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.020</td><td class="n">24.830</td>
+      <td class="n ">0,76%</td>
+      <td>CONTOH/INV/2701/0027</td>
+      <td>8 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">28</td><td>B270111-03</td><td>11 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">24.990</td><td class="n">24.770</td>
+      <td class="n ">0,88%</td>
+      <td>CONTOH/INV/2701/0028</td>
+      <td>8 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">29</td><td>B270112-01</td><td>12 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.960</td><td class="n">25.690</td>
+      <td class="n melebihi">1,04%</td>
+      <td>CONTOH/INV/2701/0029</td>
+      <td>5 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">30</td><td>B270112-02</td><td>12 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">25.740</td><td class="n">25.490</td>
+      <td class="n ">0,97%</td>
+      <td>CONTOH/INV/2701/0030</td>
+      <td>7 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">31</td><td>B270112-03</td><td>12 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.010</td><td class="n">24.760</td>
+      <td class="n ">1,00%</td>
+      <td>CONTOH/INV/2701/0031</td>
+      <td>3 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">32</td><td>B270112-04</td><td>12 Jan</td><td class="pabrik">PKS Mitra 6 (PALI)</td>
+      <td class="n">25.260</td><td class="n">25.090</td>
+      <td class="n ">0,67%</td>
+      <td>CONTOH/INV/2701/0032</td>
+      <td>7 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">33</td><td>B270113-01</td><td>13 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">25.440</td><td class="n">25.210</td>
+      <td class="n ">0,90%</td>
+      <td>CONTOH/INV/2701/0033</td>
+      <td>5 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">34</td><td>B270113-02</td><td>13 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">25.420</td><td class="n">25.270</td>
+      <td class="n ">0,59%</td>
+      <td>CONTOH/INV/2701/0034</td>
+      <td>5 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">35</td><td>B270113-03</td><td>13 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">25.330</td><td class="n">25.150</td>
+      <td class="n ">0,71%</td>
+      <td>CONTOH/INV/2701/0035</td>
+      <td>3 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">36</td><td>B270114-01</td><td>14 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">24.920</td><td class="n">24.750</td>
+      <td class="n ">0,68%</td>
+      <td>CONTOH/INV/2701/0036</td>
+      <td>4 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">37</td><td>B270114-02</td><td>14 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.670</td><td class="n">25.470</td>
+      <td class="n ">0,78%</td>
+      <td>CONTOH/INV/2701/0037</td>
+      <td>6 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">38</td><td>B270114-03</td><td>14 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">24.730</td><td class="n">24.560</td>
+      <td class="n ">0,69%</td>
+      <td>CONTOH/INV/2701/0038</td>
+      <td>8 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">39</td><td>B270114-04</td><td>14 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">25.450</td><td class="n">25.200</td>
+      <td class="n ">0,98%</td>
+      <td>CONTOH/INV/2701/0039</td>
+      <td>4 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">40</td><td>B270115-01</td><td>15 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">25.100</td><td class="n">24.880</td>
+      <td class="n ">0,88%</td>
+      <td>CONTOH/INV/2701/0040</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">41</td><td>B270115-02</td><td>15 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">25.660</td><td class="n">25.410</td>
+      <td class="n ">0,97%</td>
+      <td>CONTOH/INV/2701/0041</td>
+      <td>10 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">42</td><td>B270115-03</td><td>15 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">25.110</td><td class="n">24.890</td>
+      <td class="n ">0,88%</td>
+      <td>CONTOH/INV/2701/0042</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">43</td><td>B270116-01</td><td>16 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">24.280</td><td class="n">24.090</td>
+      <td class="n ">0,78%</td>
+      <td>CONTOH/INV/2701/0043</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">44</td><td>B270116-02</td><td>16 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">25.250</td><td class="n">25.120</td>
+      <td class="n ">0,51%</td>
+      <td>CONTOH/INV/2701/0044</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">45</td><td>B270116-03</td><td>16 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.700</td><td class="n">25.420</td>
+      <td class="n melebihi">1,09%</td>
+      <td>CONTOH/INV/2701/0045</td>
+      <td>9 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">46</td><td>B270116-04</td><td>16 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.810</td><td class="n">25.540</td>
+      <td class="n melebihi">1,05%</td>
+      <td>CONTOH/INV/2701/0046</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">47</td><td>B270117-01</td><td>17 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">25.710</td><td class="n">25.560</td>
+      <td class="n ">0,58%</td>
+      <td>CONTOH/INV/2701/0047</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">48</td><td>B270117-02</td><td>17 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">24.980</td><td class="n">24.750</td>
+      <td class="n ">0,92%</td>
+      <td>CONTOH/INV/2701/0048</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">49</td><td>B270117-03</td><td>17 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.400</td><td class="n">25.220</td>
+      <td class="n ">0,71%</td>
+      <td>CONTOH/INV/2701/0049</td>
+      <td>6 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">50</td><td>B270118-01</td><td>18 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.670</td><td class="n">25.450</td>
+      <td class="n ">0,86%</td>
+      <td>CONTOH/INV/2701/0050</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">51</td><td>B270118-02</td><td>18 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">25.040</td><td class="n">24.770</td>
+      <td class="n melebihi">1,08%</td>
+      <td>CONTOH/INV/2701/0051</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">52</td><td>B270118-03</td><td>18 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">24.930</td><td class="n">24.730</td>
+      <td class="n ">0,80%</td>
+      <td>CONTOH/INV/2701/0052</td>
+      <td>9 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">53</td><td>B270119-01</td><td>19 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.240</td><td class="n">25.000</td>
+      <td class="n ">0,95%</td>
+      <td>CONTOH/INV/2701/0053</td>
+      <td>9 Feb</td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">54</td><td>B270119-02</td><td>19 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.850</td><td class="n">25.600</td>
+      <td class="n ">0,97%</td>
+      <td>CONTOH/INV/2701/0054</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">55</td><td>B270119-03</td><td>19 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">26.080</td><td class="n">25.880</td>
+      <td class="n ">0,77%</td>
+      <td>CONTOH/INV/2701/0055</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">56</td><td>B270119-04</td><td>19 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">25.660</td><td class="n">25.470</td>
+      <td class="n ">0,74%</td>
+      <td>CONTOH/INV/2701/0056</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">57</td><td>B270120-01</td><td>20 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">25.690</td><td class="n">25.500</td>
+      <td class="n ">0,74%</td>
+      <td>CONTOH/INV/2701/0057</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">58</td><td>B270120-02</td><td>20 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.630</td><td class="n">25.380</td>
+      <td class="n ">0,98%</td>
+      <td>CONTOH/INV/2701/0058</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">59</td><td>B270120-03</td><td>20 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">24.770</td><td class="n">24.590</td>
+      <td class="n ">0,73%</td>
+      <td>CONTOH/INV/2701/0059</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="silang">✗ belum</span></td>
+    </tr>
+    <tr>
+      <td class="n">60</td><td>B270121-01</td><td>21 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.130</td><td class="n">24.910</td>
+      <td class="n ">0,88%</td>
+      <td>CONTOH/INV/2701/0060</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">61</td><td>B270121-02</td><td>21 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">24.170</td><td class="n">23.920</td>
+      <td class="n melebihi">1,03%</td>
+      <td>CONTOH/INV/2701/0061</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">62</td><td>B270121-03</td><td>21 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">24.940</td><td class="n">24.820</td>
+      <td class="n ">0,48%</td>
+      <td>CONTOH/INV/2701/0062</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">63</td><td>B270121-04</td><td>21 Jan</td><td class="pabrik">PKS Mitra 6 (PALI)</td>
+      <td class="n">25.480</td><td class="n">25.300</td>
+      <td class="n ">0,71%</td>
+      <td>CONTOH/INV/2701/0063</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">64</td><td>B270122-01</td><td>22 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.650</td><td class="n">25.450</td>
+      <td class="n ">0,78%</td>
+      <td>CONTOH/INV/2701/0064</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">65</td><td>B270122-02</td><td>22 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">25.440</td><td class="n">25.260</td>
+      <td class="n ">0,71%</td>
+      <td>CONTOH/INV/2701/0065</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">66</td><td>B270122-03</td><td>22 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.900</td><td class="n">25.710</td>
+      <td class="n ">0,73%</td>
+      <td>CONTOH/INV/2701/0066</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">67</td><td>B270123-01</td><td>23 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">25.010</td><td class="n">24.840</td>
+      <td class="n ">0,68%</td>
+      <td>CONTOH/INV/2701/0067</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">68</td><td>B270123-02</td><td>23 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">24.920</td><td class="n">24.740</td>
+      <td class="n ">0,72%</td>
+      <td>CONTOH/INV/2701/0068</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">69</td><td>B270123-03</td><td>23 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">24.740</td><td class="n">24.520</td>
+      <td class="n ">0,89%</td>
+      <td>CONTOH/INV/2702/0069</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">70</td><td>B270123-04</td><td>23 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">25.430</td><td class="n">25.190</td>
+      <td class="n ">0,94%</td>
+      <td>CONTOH/INV/2701/0070</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">71</td><td>B270124-01</td><td>24 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">25.470</td><td class="n">25.310</td>
+      <td class="n ">0,63%</td>
+      <td>CONTOH/INV/2701/0071</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">72</td><td>B270124-02</td><td>24 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">24.630</td><td class="n">24.480</td>
+      <td class="n ">0,61%</td>
+      <td>CONTOH/INV/2702/0072</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">73</td><td>B270124-03</td><td>24 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">25.100</td><td class="n">24.830</td>
+      <td class="n melebihi">1,08%</td>
+      <td>CONTOH/INV/2701/0073</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">74</td><td>B270125-01</td><td>25 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">24.480</td><td class="n">24.290</td>
+      <td class="n ">0,78%</td>
+      <td>CONTOH/INV/2701/0074</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">75</td><td>B270125-02</td><td>25 Jan</td><td class="pabrik">PKS Mitra 6 (PALI)</td>
+      <td class="n">25.140</td><td class="n">24.900</td>
+      <td class="n ">0,95%</td>
+      <td>CONTOH/INV/2701/0075</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">76</td><td>B270125-03</td><td>25 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">25.760</td><td class="n">25.480</td>
+      <td class="n melebihi">1,09%</td>
+      <td>CONTOH/INV/2702/0076</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">77</td><td>B270125-04</td><td>25 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.830</td><td class="n">25.580</td>
+      <td class="n ">0,97%</td>
+      <td>CONTOH/INV/2701/0077</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">78</td><td>B270126-01</td><td>26 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">24.650</td><td class="n">24.500</td>
+      <td class="n ">0,61%</td>
+      <td>CONTOH/INV/2701/0078</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">79</td><td>B270126-02</td><td>26 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">25.860</td><td class="n">25.660</td>
+      <td class="n ">0,77%</td>
+      <td>CONTOH/INV/2702/0079</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">80</td><td>B270126-03</td><td>26 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.370</td><td class="n">25.210</td>
+      <td class="n ">0,63%</td>
+      <td>CONTOH/INV/2702/0080</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">81</td><td>B270127-01</td><td>27 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">25.700</td><td class="n">25.420</td>
+      <td class="n melebihi">1,09%</td>
+      <td>CONTOH/INV/2702/0081</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">82</td><td>B270127-02</td><td>27 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.380</td><td class="n">25.210</td>
+      <td class="n ">0,67%</td>
+      <td>CONTOH/INV/2702/0082</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">83</td><td>B270127-03</td><td>27 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.230</td><td class="n">24.960</td>
+      <td class="n melebihi">1,07%</td>
+      <td>CONTOH/INV/2702/0083</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">84</td><td>B270127-04</td><td>27 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.790</td><td class="n">25.490</td>
+      <td class="n melebihi">1,16%</td>
+      <td>CONTOH/INV/2701/0084</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="silang">✗ belum</span></td>
+    </tr>
+    <tr>
+      <td class="n">85</td><td>B270128-01</td><td>28 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.520</td><td class="n">25.270</td>
+      <td class="n ">0,98%</td>
+      <td>CONTOH/INV/2702/0085</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">86</td><td>B270128-02</td><td>28 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">24.710</td><td class="n">24.480</td>
+      <td class="n ">0,93%</td>
+      <td>CONTOH/INV/2702/0086</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">87</td><td>B270128-03</td><td>28 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">25.610</td><td class="n">25.400</td>
+      <td class="n ">0,82%</td>
+      <td>CONTOH/INV/2702/0087</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">88</td><td>B270129-01</td><td>29 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">25.780</td><td class="n">25.570</td>
+      <td class="n ">0,81%</td>
+      <td>CONTOH/INV/2702/0088</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">89</td><td>B270129-02</td><td>29 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">24.690</td><td class="n">24.440</td>
+      <td class="n melebihi">1,01%</td>
+      <td>CONTOH/INV/2702/0089</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">90</td><td>B270129-03</td><td>29 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">24.950</td><td class="n">24.720</td>
+      <td class="n ">0,92%</td>
+      <td>CONTOH/INV/2702/0090</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">91</td><td>B270129-04</td><td>29 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">26.100</td><td class="n">25.880</td>
+      <td class="n ">0,84%</td>
+      <td>CONTOH/INV/2702/0091</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">92</td><td>B270130-01</td><td>30 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.880</td><td class="n">25.690</td>
+      <td class="n ">0,73%</td>
+      <td>CONTOH/INV/2702/0092</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">93</td><td>B270130-02</td><td>30 Jan</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">25.940</td><td class="n">25.800</td>
+      <td class="n ">0,54%</td>
+      <td>CONTOH/INV/2702/0093</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">94</td><td>B270130-03</td><td>30 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">25.750</td><td class="n">25.560</td>
+      <td class="n ">0,74%</td>
+      <td>CONTOH/INV/2702/0094</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">95</td><td>B270131-01</td><td>31 Jan</td><td class="pabrik">PKS Mitra 3 (Banyuasin)</td>
+      <td class="n">25.880</td><td class="n">25.690</td>
+      <td class="n ">0,73%</td>
+      <td>CONTOH/INV/2702/0095</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">96</td><td>B270131-02</td><td>31 Jan</td><td class="pabrik">PKS Mitra 4 (Lahat)</td>
+      <td class="n">25.390</td><td class="n">25.120</td>
+      <td class="n melebihi">1,06%</td>
+      <td>CONTOH/INV/2702/0096</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">97</td><td>B270131-03</td><td>31 Jan</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">24.830</td><td class="n">24.600</td>
+      <td class="n ">0,93%</td>
+      <td>CONTOH/INV/2702/0097</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">98</td><td>B270131-04</td><td>31 Jan</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">25.670</td><td class="n">25.470</td>
+      <td class="n ">0,78%</td>
+      <td>CONTOH/INV/2702/0098</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">99</td><td>B270201-01</td><td>1 Feb</td><td class="pabrik">PKS Mitra 6 (PALI)</td>
+      <td class="n">25.110</td><td class="n">24.930</td>
+      <td class="n ">0,72%</td>
+      <td>CONTOH/INV/2702/0099</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">100</td><td>B270201-02</td><td>1 Feb</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">25.270</td><td class="n">25.040</td>
+      <td class="n ">0,91%</td>
+      <td>CONTOH/INV/2702/0100</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">101</td><td>B270201-03</td><td>1 Feb</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">24.730</td><td class="n">24.550</td>
+      <td class="n ">0,73%</td>
+      <td>CONTOH/INV/2702/0101</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">102</td><td>B270202-01</td><td>2 Feb</td><td class="pabrik">PKS Mitra 2 (OKI)</td>
+      <td class="n">24.470</td><td class="n">24.260</td>
+      <td class="n ">0,86%</td>
+      <td>CONTOH/INV/2702/0102</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">103</td><td>B270202-02</td><td>2 Feb</td><td class="pabrik">PKS Mitra 1 (Muara Enim)</td>
+      <td class="n">24.980</td><td class="n">24.830</td>
+      <td class="n ">0,60%</td>
+      <td>CONTOH/INV/2702/0103</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="cek">✓</span></td>
+    </tr>
+    <tr>
+      <td class="n">104</td><td>B270202-03</td><td>2 Feb</td><td class="pabrik">PKS Mitra 5 (Musi Banyuasin)</td>
+      <td class="n">24.900</td><td class="n">24.720</td>
+      <td class="n ">0,72%</td>
+      <td>CONTOH/INV/2702/0104</td>
+      <td><span class="redup">belum</span></td>
+      <td><span class="silang">✗ belum</span></td>
+    </tr>
+    <tr class="total">
+      <td colspan="4">Total periode ke-1</td><td class="n">2.628.920</td>
+      <td class="n">2.606.640</td><td class="n">0,85%</td>
+      <td colspan="2">44/104 dibayar</td><td>101/104</td>
+    </tr>
+  </tbody>
+</table>
+<p class="catatan-kaki">Muat = berat loading di pabrik mitra; Terima = berat timbang pelanggan; Dibayar = tanggal invoice dibayar maincon
+(kosong = belum per tanggal laporan); Dok. ✓ = dokumen lengkap. Susut di atas standar 1% ditandai marun. Dokumen lengkap = BAP loading (3 pihak), tiket timbang, BAST di pabrik
+pelanggan, dan invoice. Dokumen pendukung (BAP, BAST, invoice, bukti bayar maincon, bukti transfer bagi hasil, mutasi rekening dana investor)
+tersedia atas permintaan.</p>
+
+</main>
+</body>
+</html>

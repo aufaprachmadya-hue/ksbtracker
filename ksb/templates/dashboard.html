@@ -1,0 +1,190 @@
+{% from "_makro.html" import badge, ton %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasbor Kumulatif Investor · PT Kita Sukses Bersama</title>
+<style>
+{% include "_dasar.css" %}
+body { background: #EEF2ED; font-size: 14px; }
+.wadah { max-width: 1180px; margin: 0 auto; padding: 20px 20px 40px; }
+.pita-contoh { background: var(--marun); color: #fff; text-align: center; font-weight: 600; padding: 7px 10px; font-size: 13px; }
+header.kop { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  border-bottom: 3px solid var(--hijau-tua); padding-bottom: 12px; margin-bottom: 14px; }
+header.kop h1 { font-size: 26px; }
+header.kop .meta { text-align: right; color: var(--teks-2); font-size: 13px; }
+.kartu-baris { flex-wrap: wrap; gap: 12px; }
+.kartu { flex: 1 1 220px; padding: 14px 16px; border-radius: 6px; }
+.kartu .nilai { font-size: 30px; }
+.kartu .ket { font-size: 12.5px; }
+.panel { background: #fff; border: 1px solid var(--garis); border-radius: 6px; padding: 14px 16px 10px; }
+.panel h2 { font-size: 17px; margin-bottom: 2px; }
+.panel .ket { font-size: 12.5px; color: var(--teks-2); margin-bottom: 6px; }
+.kisi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 14px; margin-top: 14px; }
+h2.bagian { font-size: 20px; margin: 26px 0 10px; }
+svg.grafik { display: block; width: 100%; height: auto; overflow: visible; }
+svg.grafik .kolom { cursor: default; outline: none; }
+svg.grafik .kolom:hover .tanda, svg.grafik .kolom:focus .tanda { opacity: .78; }
+svg.grafik .kolom:focus-visible .hit { stroke: var(--emas); stroke-width: 2; }
+.tooltip { position: fixed; pointer-events: none; background: #fff; border: 1px solid var(--garis); border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.12); padding: 6px 10px; font-size: 13px; font-weight: 600; color: var(--teks);
+  display: none; z-index: 10; max-width: 260px; }
+.kalender { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 10px; }
+.sel { background: #fff; border: 1px solid var(--garis); border-top: 4px solid var(--garis); border-radius: 6px; padding: 10px 12px; }
+.sel.ok { border-top-color: var(--hijau); }
+.sel.tenggang { border-top-color: var(--emas); }
+.sel.telat { border-top-color: var(--marun); }
+.sel .p { font-size: 12px; color: var(--teks-2); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.sel .tgl { font-size: 18px; font-weight: 700; margin: 2px 0; }
+.sel .baris { font-size: 12.5px; color: var(--teks-2); }
+.sel .jml { font-size: 13px; font-weight: 600; margin: 4px 0 6px; }
+.sel .badge { font-size: 12px; }
+table.data { background: #fff; font-size: 13px; }
+.gulir { overflow-x: auto; border: 1px solid var(--garis); border-radius: 6px; }
+footer { margin-top: 26px; font-size: 12.5px; color: var(--teks-2); }
+a { color: var(--hijau-tua); }
+</style>
+</head>
+<body>
+{% if investor.mode_contoh %}<div class="pita-contoh">CONTOH — Contoh data; bukan laporan resmi. Proyeksi dan dampak adalah estimasi.</div>{% endif %}
+<div class="wadah">
+
+<header class="kop">
+  <div class="logo">
+    <span class="logo-ksb">KSB</span>
+    <span class="logo-teks"><strong>PT KITA SUKSES BERSAMA</strong><small>CANGKANG SAWIT · PALM KERNEL SHELL</small></span>
+  </div>
+  <div>
+    <h1>Dasbor Kumulatif Investor</h1>
+  </div>
+  <div class="meta">
+    {{ investor.sapaan }} {{ investor.nama_investor }} · pokok {{ investor.pokok_investasi|rupiah }}<br>
+    Per {{ per_tanggal|tanggal }} (hari ke-{{ hari_laporan }}) · data {{ semua|length }} dari {{ investor.jumlah_periode }} periode 30 hari
+  </div>
+</header>
+
+<div class="kartu-baris">
+  <div class="kartu">
+    <div class="label">Tonase terkirim (kumulatif)</div>
+    <div class="nilai">{{ total_ton|angka(0) }}<span class="satuan">ton</span></div>
+    <div class="ket">{{ total_batch }} batch · periode 1–{{ semua[-1].periode }}</div>
+  </div>
+  <div class="kartu">
+    <div class="label">Laba kotor (kumulatif)</div>
+    <div class="nilai">{{ total_laba|rupiah_ringkas }}</div>
+    <div class="ket">sebelum overhead, pajak, biaya keuangan</div>
+  </div>
+  <div class="kartu">
+    <div class="label">Bagi hasil dibayar (kumulatif)</div>
+    <div class="nilai">{{ ringkas_bh.bagi_hasil_dibayar|rupiah_ringkas }}</div>
+    <div class="ket">{{ ringkas_bh.periode_lunas }} dari {{ investor.jumlah_periode }} periode · {{ ringkas_bh.per_status["Tepat waktu"] }} tepat waktu, {{ ringkas_bh.per_status["Masa tenggang"] }} masa tenggang, {{ ringkas_bh.per_status["Terlambat"] }} terlambat</div>
+  </div>
+  <div class="kartu">
+    <div class="label">CO<sub>2</sub> fosil dihindari (kumulatif)</div>
+    <div class="nilai">{{ total_dampak.co2_bersih_t|angka(0) }}<span class="satuan">ton</span></div>
+    <div class="ket">estimasi, bersih setelah emisi angkutan</div>
+  </div>
+</div>
+
+<div class="kisi">
+  <section class="panel">
+    <h2>Tonase terkirim per periode</h2>
+    <p class="ket">Ton, berat timbang pelanggan. Periode tanpa data dibiarkan kosong.</p>
+    {{ grafik.tonase }}
+  </section>
+  <section class="panel">
+    <h2>Laba kotor per periode</h2>
+    <p class="ket">Rupiah. Garis putus-putus = kewajiban bagi hasil per periode 30 hari.</p>
+    {{ grafik.laba }}
+  </section>
+  <section class="panel">
+    <h2>Bagi hasil dibayar, kumulatif</h2>
+    <p class="ket">Rupiah, di luar pengembalian pokok di periode {{ investor.jumlah_periode }}. Dibayar per periode 30 hari.</p>
+    {{ grafik.bagi_hasil }}
+  </section>
+  <section class="panel">
+    <h2>CO<sub>2</sub> fosil dihindari, kumulatif <span class="estimasi">Estimasi</span></h2>
+    <p class="ket">Ton CO<sub>2</sub> bersih (batu bara digantikan × 1,69 − emisi angkutan).</p>
+    {{ grafik.co2 }}
+  </section>
+</div>
+
+<h2 class="bagian">Kalender pembayaran bagi hasil ({{ investor.jumlah_periode }} periode)</h2>
+<p class="redup">Hari ke-0 = {{ investor.tanggal_dana_diterima|tanggal }}. Jatuh tempo setiap 30 hari; masa tenggang 7 hari setelah jatuh tempo.
+Bagi hasil {{ baris_bagi_hasil[0].jadwal.bagi_hasil|rupiah }} per periode; periode {{ investor.jumlah_periode }} juga mengembalikan pokok.</p>
+<div class="kalender">
+  {% for b in baris_bagi_hasil %}
+  {% set j = b.jadwal %}
+  <div class="sel {{ b.kelas }}">
+    <div class="p">Periode {{ j.periode }}</div>
+    <div class="tgl">{{ j.jatuh_tempo|tanggal_pendek }}</div>
+    <div class="baris">Jatuh tempo hari ke-{{ j.hari_jatuh_tempo }}</div>
+    <div class="baris">Batas tenggang {{ j.tenggat|tanggal_pendek }} (hari ke-{{ j.hari_tenggat }})</div>
+    <div class="jml">{{ j.bagi_hasil|rupiah }}{% if j.pengembalian_pokok %} + pokok {{ j.pengembalian_pokok|rupiah }}{% endif %}</div>
+    {{ badge(b) }}
+    {% if b.tanggal_bayar %}<div class="baris" style="margin-top:4px">Dibayar {{ b.tanggal_bayar|tanggal_pendek }} (hari ke-{{ b.hari_bayar }})</div>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+<h2 class="bagian">Tabel per periode</h2>
+<div class="gulir">
+<table class="data">
+  <tr>
+    <th>Periode</th><th>Rentang tanggal</th><th class="n">Batch</th><th class="n">Tonase (t)</th><th class="n">Susut</th>
+    <th class="n">Dok. lengkap</th><th class="n">Laba kotor</th><th class="n">ROIC</th><th class="n">Cakupan</th>
+    <th class="n">CO<sub>2</sub> bersih (t, est.)</th><th>Bagi hasil</th><th>Laporan</th>
+  </tr>
+  {% for h in semua %}
+  <tr>
+    <td>{{ h.periode }}</td><td>{{ h.jadwal|rentang }}</td><td class="n">{{ h.operasional.jumlah_batch }}</td>
+    <td class="n">{{ h.operasional.tonase_terkirim_t|angka(1) }}</td>
+    <td class="n {% if not h.operasional.susut_sesuai_standar %}melebihi{% endif %}">{{ h.operasional.susut|persen(2) }}</td>
+    <td class="n">{{ h.operasional.dokumen_lengkap_persen|persen(0) }}</td>
+    <td class="n">{{ h.keuangan.laba_kotor|rupiah }}</td><td class="n">{{ h.keuangan.roic|persen(1) }}</td>
+    <td class="n">{{ h.keuangan.cakupan|kali }}</td><td class="n">{{ h.dampak.co2_bersih_t|angka(0) }}</td>
+    <td>{{ badge(baris_bagi_hasil[h.periode - 1]) }}</td>
+    <td>{% for ext, nama in laporan_ada[h.periode].items() %}<a href="{{ nama }}">{{ ext|upper }}</a>{% if not loop.last %} · {% endif %}{% else %}—{% endfor %}</td>
+  </tr>
+  {% endfor %}
+  <tr class="total">
+    <td colspan="2">Total</td><td class="n">{{ total_batch }}</td><td class="n">{{ total_ton|angka(1) }}</td><td></td><td></td>
+    <td class="n">{{ total_laba|rupiah }}</td><td></td><td></td><td class="n">{{ total_dampak.co2_bersih_t|angka(0) }}</td><td colspan="2"></td>
+  </tr>
+</table>
+</div>
+
+<footer>
+  ROIC = laba kotor ÷ modal kerja ({{ investor.modal_kerja_total|rupiah_ringkas }}) per 30 hari. Cakupan = laba kotor ÷ bagi hasil periode.
+  Angka dampak adalah estimasi; CO<sub>2</sub> dari pembakaran cangkang adalah karbon biogenik dan dihitung terpisah dari CO<sub>2</sub> fosil.
+  {% if investor.mode_contoh %}<strong>Contoh data; bukan laporan resmi. Proyeksi dan dampak adalah estimasi.</strong>{% endif %}
+</footer>
+</div>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+<script>
+// Hover / keyboard-focus tooltip for chart columns. Text is set with textContent.
+(function () {
+  var tip = document.getElementById("tooltip");
+  function tampil(el, x, y) {
+    tip.textContent = el.getAttribute("data-tip");
+    tip.style.display = "block";
+    var w = tip.offsetWidth;
+    tip.style.left = Math.min(window.innerWidth - w - 8, x + 12) + "px";
+    tip.style.top = (y - tip.offsetHeight - 10) + "px";
+  }
+  function sembunyi() { tip.style.display = "none"; }
+  document.querySelectorAll("svg.grafik .kolom").forEach(function (el) {
+    el.addEventListener("pointermove", function (e) { tampil(el, e.clientX, e.clientY); });
+    el.addEventListener("pointerleave", sembunyi);
+    el.addEventListener("focus", function () {
+      var r = el.getBoundingClientRect();
+      tampil(el, r.left + r.width / 2, r.top);
+    });
+    el.addEventListener("blur", sembunyi);
+  });
+})();
+</script>
+</body>
+</html>

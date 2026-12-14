@@ -1,0 +1,4 @@
+{% macro badge(b) -%}
+<span class="badge {{ b.kelas }}"><span class="ikon" aria-hidden="true">{{ b.ikon }}</span> {{ b.status }}</span>
+{%- endmacro %}
+{% macro ton(x, d=1) %}{{ x|angka(d) }}&nbsp;t{% endmacro %}

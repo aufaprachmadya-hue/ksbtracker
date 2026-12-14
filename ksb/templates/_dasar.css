@@ -1,0 +1,90 @@
+/* Shared look for the report and the dashboard. Brand colours: green #2F5236 / #4E7A53,
+   gold #E2B928, maroon #8A3B32. */
+:root {
+  --hijau-tua: #2F5236;
+  --hijau: #4E7A53;
+  --hijau-muda: #E5EDE4;
+  --hijau-pucat: #F4F7F3;
+  --emas: #E2B928;
+  --emas-muda: #FBF2D3;
+  --emas-teks: #6B5300;
+  --marun: #8A3B32;
+  --marun-muda: #F6E5E2;
+  --teks: #1F2A20;
+  --teks-2: #5F6B60;
+  --garis: #DCE3DA;
+  --abu-muda: #F1F3F0;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, "Liberation Serif", serif;
+  --sans: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Liberation Sans", "DejaVu Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+html { color: var(--teks); font-family: var(--sans); }
+body { margin: 0; line-height: 1.45; }
+h1, h2, h3 { font-family: var(--serif); color: var(--hijau-tua); margin: 0; }
+p { margin: 0 0 .6em; }
+sub { font-size: .72em; vertical-align: -.25em; line-height: 0; }
+.angka, td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.redup { color: var(--teks-2); }
+.kecil { font-size: .86em; }
+
+/* Logo mark (text only; replace with the official logo file if desired). */
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-ksb {
+  display: inline-block; background: var(--hijau-tua); color: #fff; font-weight: 800;
+  letter-spacing: .04em; border-radius: 8px; padding: 9px 10px; font-size: 15px;
+  border-bottom: 3px solid var(--emas);
+}
+.logo-teks strong { display: block; white-space: nowrap; color: var(--hijau-tua); font-size: 13px; letter-spacing: .02em; }
+.logo-teks small { display: block; white-space: nowrap; color: var(--teks-2); font-size: 8.5px; letter-spacing: .08em; }
+
+/* Tables */
+table.data { width: 100%; border-collapse: collapse; }
+table.data th {
+  background: var(--hijau-tua); color: #fff; font-weight: 600; text-align: left;
+  padding: 6px 8px; font-size: .92em;
+}
+table.data td { padding: 5px 8px; border-bottom: 1px solid var(--garis); vertical-align: top; }
+table.data tr.total td { font-weight: 700; background: var(--hijau-muda); border-bottom: 0; }
+table.data tr.sorot td { background: var(--emas-muda); }
+table.data td.label { color: var(--teks); }
+
+/* Status badges: icon + label, never colour alone. */
+.badge {
+  display: inline-block; padding: 1px 8px 1px 6px; border-radius: 10px; font-size: .9em;
+  font-weight: 600; white-space: nowrap; border: 1px solid transparent;
+}
+.badge .ikon { display: inline-block; width: 1em; text-align: center; font-family: "DejaVu Sans", "Segoe UI Symbol", var(--sans); }
+.badge.ok { background: var(--hijau-muda); color: var(--hijau-tua); border-color: #C5D6C4; }
+.badge.tenggang { background: var(--emas-muda); color: var(--emas-teks); border-color: var(--emas); }
+.badge.telat { background: var(--marun-muda); color: var(--marun); border-color: #DDB3AC; }
+.badge.jadwal { background: var(--abu-muda); color: var(--teks-2); border-color: var(--garis); }
+.cek { color: var(--hijau); font-weight: 700; }
+.silang { color: var(--marun); font-weight: 700; }
+.melebihi { color: var(--marun); font-weight: 600; }
+
+/* Stat cards */
+.kartu-baris { display: flex; gap: 8px; margin: 10px 0 12px; }
+.kartu {
+  flex: 1 1 0; background: var(--hijau-tua); color: #fff; padding: 10px 12px 11px; border-radius: 3px;
+  min-width: 0;
+}
+.kartu:nth-child(2) { background: #3E6845; }
+.kartu:nth-child(3) { background: var(--hijau); }
+.kartu:nth-child(4) { background: #557A59; }
+.kartu .label { font-size: .74em; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; opacity: .92; }
+.kartu .nilai { font-size: 1.85em; font-weight: 700; line-height: 1.15; margin-top: 3px; white-space: nowrap; }
+.kartu .satuan { color: var(--emas); font-size: .55em; font-weight: 700; margin-left: 3px; }
+.kartu .ket { font-size: .78em; opacity: .9; margin-top: 2px; }
+.kartu .badge { margin-top: 4px; }
+
+.catatan-kaki { font-size: .8em; color: var(--teks-2); margin-top: 5px; }
+.kotak {
+  border: 1px solid var(--garis); background: var(--hijau-pucat); padding: 8px 12px; border-radius: 3px;
+}
+.kotak h3 { font-size: 1.05em; margin-bottom: 4px; }
+.kotak ul { margin: 0; padding-left: 1.1em; }
+.estimasi {
+  display: inline-block; font-size: .68em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--emas-teks); background: var(--emas-muda); border: 1px solid var(--emas); border-radius: 3px;
+  padding: 0 5px; vertical-align: middle;
+}

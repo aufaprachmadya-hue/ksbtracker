@@ -1,0 +1,9 @@
+[project]
+name = "ksb-laporan-bulanan"
+version = "0.1.0"
+description = "Templat laporan investor per periode 30 hari untuk PT Kita Sukses Bersama (contoh data)"
+requires-python = ">=3.10"
+dependencies = ["Jinja2>=3.1", "PyYAML>=6.0", "weasyprint>=60"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,84 @@
+/* Period report: A4 pages for the PDF, a paper-like column on screen. */
+@page {
+  size: A4;
+  margin: 17mm 14mm 17mm 14mm;
+  @bottom-left { content: element(kaki); }
+  @bottom-right { content: "Hal. " counter(page) " dari " counter(pages); font-family: var(--sans); font-size: 7.5pt; color: #5F6B60; }
+  @top-left { content: element(kepala); }
+}
+@page :first { @top-left { content: none; } }
+
+body.laporan { font-size: 9.2pt; background: #E9EDE8; }
+.kaki-teks, .kepala-teks { font-family: var(--sans); font-size: 7.5pt; color: #5F6B60; white-space: nowrap; }
+.kaki-teks { position: running(kaki); }
+.kepala-teks { position: running(kepala); }
+
+.kertas { max-width: 210mm; margin: 0 auto; background: #fff; padding: 14mm 14mm 16mm; }
+@media print {
+  body.laporan { background: #fff; }
+  .kertas { max-width: none; padding: 0; margin: 0; }
+  .pita-contoh { display: none; }
+}
+@media screen {
+  .watermark, .kaki-teks, .kepala-teks { display: none; }
+}
+
+.pita-contoh {
+  max-width: 210mm; margin: 0 auto; background: var(--marun); color: #fff; text-align: center;
+  font-weight: 600; font-size: 9pt; padding: 6px 10px;
+}
+.watermark {
+  position: fixed; top: 105mm; left: 0; right: 0; text-align: center; transform: rotate(-35deg);
+  font-family: var(--serif); font-size: 120pt; font-weight: 700; letter-spacing: .12em;
+  color: rgba(138, 59, 50, .07); z-index: 5;
+}
+
+.kop { display: flex; justify-content: space-between; align-items: center; border-bottom: 2.5px solid var(--hijau-tua); padding-bottom: 8px; }
+.kop-meta { text-align: right; font-size: 8.4pt; color: var(--teks-2); }
+.judul { text-align: center; margin: 14px 0 10px; }
+.judul .supra { letter-spacing: .22em; font-size: 8.5pt; color: var(--teks-2); margin-bottom: 2px; }
+.judul h1 { font-size: 23pt; letter-spacing: .01em; text-transform: uppercase; }
+.judul .sub { color: var(--teks-2); margin-top: 2px; }
+.judul .garis-emas { width: 70px; height: 3px; background: var(--emas); margin: 6px auto 0; }
+
+table.identitas { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+table.identitas td { padding: 3px 4px; border-bottom: 1px dashed var(--garis); }
+table.identitas td.k { font-weight: 700; width: 15%; white-space: nowrap; }
+table.identitas td.v { width: 35%; }
+
+h2.bagian {
+  background: var(--hijau); color: #fff; font-size: 13pt; padding: 5px 10px 6px; margin: 16px 0 8px;
+  break-after: avoid; page-break-after: avoid;
+}
+h2.bagian .no { color: var(--emas); margin-right: 6px; }
+h3.sub { font-size: 10.5pt; margin: 10px 0 5px; break-after: avoid; }
+.dua-kolom { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.dua-kolom.lebar-kiri { grid-template-columns: 45fr 55fr; }
+.tetap-utuh { break-inside: avoid; page-break-inside: avoid; }
+.mulai-halaman { break-before: page; page-break-before: always; }
+
+ul.poin { margin: 4px 0 0; padding-left: 1.15em; }
+ul.poin li { margin-bottom: 2px; }
+
+table.bh td, table.bh th { font-size: 8.6pt; padding: 4px 6px; }
+table.batch { font-size: 7.2pt; }
+table.batch th, table.batch td { padding: 2.5px 4px; white-space: nowrap; }
+table.batch td.pabrik { white-space: normal; }
+table.batch thead { display: table-header-group; }
+table.batch tr { break-inside: avoid; }
+table.rumus td { font-size: 8.6pt; }
+table.rumus td.rumus { font-family: "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 7.8pt; color: #33443A; }
+
+.grafik-wadah { border: 1px solid var(--garis); padding: 8px 10px 4px; border-radius: 3px; margin-top: 8px; }
+.grafik-wadah .judul-grafik { font-weight: 600; font-size: 9pt; }
+.grafik-wadah .ket-grafik { font-size: 7.8pt; color: var(--teks-2); }
+svg.grafik { display: block; width: 100%; height: auto; }
+
+.ttd { display: flex; justify-content: space-around; margin-top: 18px; text-align: center; break-inside: avoid; }
+.ttd .garis-ttd { width: 62mm; border-bottom: 1px solid var(--teks); height: 16mm; margin: 0 auto 4px; }
+.penafian { font-size: 8pt; font-weight: 600; color: var(--teks-2); margin-top: 10px; }
+
+table.ops td, table.ops th { font-size: 8.6pt; }
+table.ops td.nama, table.ops td:first-child { white-space: nowrap; }
+table.ops.pabrik td:first-child { white-space: normal; }
+td .baris2, th .baris2 { display: block; font-size: .86em; color: var(--teks-2); }

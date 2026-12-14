@@ -1,0 +1,32 @@
+# Konfigurasi investor — CONTOH. Ganti dengan data investor yang sebenarnya.
+# Satu file per investor; jalankan report.py dengan --config untuk memilih file lain.
+
+nama_investor: "[Nama Investor]"
+sapaan: "Bapak/Ibu"                 # sapaan di laporan, mis. "Bapak" atau "Ibu"
+
+pokok_investasi: 1000000000         # Rupiah, tanpa titik/koma (Rp1.000.000.000)
+tanggal_dana_diterima: 2027-01-04   # hari ke-0
+porsi_bagi_hasil: 0.03              # 3% dari pokok per periode 30 hari (boleh juga ditulis "3%")
+jumlah_periode: 12                  # periode ke-12 juga mengembalikan pokok (hari ke-360)
+
+# Total modal kerja operasi KSB (termasuk dana investor ini). Dipakai untuk
+# ROIC = laba kotor ÷ modal kerja, dan porsi dampak investor = pokok ÷ modal kerja.
+# Jika dikosongkan, dianggap sama dengan pokok_investasi.
+modal_kerja_total: 2700000000
+
+# true = tampilkan tanda "CONTOH" dan penafian di laporan. Ubah ke false untuk data asli.
+mode_contoh: true
+
+# Catatan pembayaran bagi hasil ke investor (satu baris per periode yang sudah dibayar).
+# Status dihitung otomatis dari tanggal_bayar dibanding jatuh tempo (hari ke-30k)
+# dan batas masa tenggang (hari ke-30k+7).
+pembayaran_bagi_hasil:
+  - periode: 1
+    tanggal_bayar: 2027-02-03       # hari ke-30 = tepat pada jatuh tempo -> Tepat waktu
+    referensi: "[nomor transfer]"
+  - periode: 2
+    tanggal_bayar: 2027-03-09       # hari ke-64 = hari ke-34 periode -> Masa tenggang
+    referensi: "[nomor transfer]"
+  - periode: 3
+    tanggal_bayar: 2027-04-02       # hari ke-88, sebelum jatuh tempo -> Tepat waktu
+    referensi: "[nomor transfer]"
