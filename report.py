@@ -5,7 +5,7 @@ Contoh:
     python report.py --periode 3          # reports/laporan_periode_03.pdf + .html, lalu dasbor
     python report.py --semua              # semua periode yang punya data/periode_XX.csv
     python report.py --dashboard          # hanya reports/dashboard.html
-    python report.py --situs              # situs web statis di site/ (index.html + laporan HTML)
+    python report.py --situs              # situs web statis di docs/ (index.html + laporan HTML)
 """
 
 from __future__ import annotations
@@ -42,7 +42,8 @@ def buat_parser() -> argparse.ArgumentParser:
     p.add_argument("--config", default=str(AKAR / "config" / "investor.yaml"), help="file konfigurasi investor")
     p.add_argument("--data", default=str(AKAR / "data"), help="folder data CSV")
     p.add_argument("--output", default=str(AKAR / "reports"), help="folder hasil")
-    p.add_argument("--folder-situs", default=str(AKAR / "site"), help="folder situs web untuk --situs")
+    p.add_argument("--folder-situs", default=str(AKAR / "docs"),
+                   help="folder situs web untuk --situs (bawaan docs/, yang bisa dilayani GitHub Pages)")
     p.add_argument("--tanggal-laporan", type=_tanggal, default=None,
                    help="tanggal posisi laporan (YYYY-MM-DD). Bawaan: batas masa tenggang periode (hari ke-30k+7)")
     p.add_argument("--tanpa-pdf", action="store_true", help="hanya buat HTML")
@@ -59,14 +60,18 @@ DESKRIPSI_SITUS = (
 
 
 def _tambah_meta(html: str) -> str:
-    """Add a short page description right after <title> (used by the hosting page index)."""
-    meta = f'<meta name="claude:search" content="{DESKRIPSI_SITUS}">'
+    """Add a short page description right after <title> (search previews and page indexes)."""
+    meta = (
+        f'<meta name="description" content="{DESKRIPSI_SITUS}">\n'
+        f'<meta name="claude:search" content="{DESKRIPSI_SITUS}">'
+    )
     return html.replace("</title>", "</title>\n" + meta, 1)
 
 
 def buat_situs(investor, data_dir: str, folder: Path, per_tanggal) -> list[Path]:
     """Static website: index.html is the dashboard, linking to every period report (HTML)."""
     folder.mkdir(parents=True, exist_ok=True)
+    (folder / ".nojekyll").write_text("", encoding="utf-8")  # GitHub Pages: serve files as-is
     ditulis = []
     for periode in [p for p in periode_tersedia(data_dir) if p <= investor.jumlah_periode]:
         html, _ = render_laporan(investor, periode, data_dir, per_tanggal, tautan_dasbor="index.html")

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasbor Kumulatif Investor · PT Kita Sukses Bersama</title>
+<meta name="description" content="Dasbor investor pemasok cangkang sawit: tonase, laba kotor, pembayaran bagi hasil per periode 30 hari, dan estimasi CO2 fosil yang dihindari, dengan kalender pembayaran 12 periode dan laporan per periode. Gaya laporan keuangan investor berwarna hijau dan emas. Berisi data contoh.">
+<meta name="claude:search" content="Dasbor investor pemasok cangkang sawit: tonase, laba kotor, pembayaran bagi hasil per periode 30 hari, dan estimasi CO2 fosil yang dihindari, dengan kalender pembayaran 12 periode dan laporan per periode. Gaya laporan keuangan investor berwarna hijau dan emas. Berisi data contoh.">
+<style>
+/* Shared look for the report and the dashboard. Brand colours: green #2F5236 / #4E7A53,
+   gold #E2B928, maroon #8A3B32. */
+:root {
+  --hijau-tua: #2F5236;
+  --hijau: #4E7A53;
+  --hijau-muda: #E5EDE4;
+  --hijau-pucat: #F4F7F3;
+  --emas: #E2B928;
+  --emas-muda: #FBF2D3;
+  --emas-teks: #6B5300;
+  --marun: #8A3B32;
+  --marun-muda: #F6E5E2;
+  --teks: #1F2A20;
+  --teks-2: #5F6B60;
+  --garis: #DCE3DA;
+  --abu-muda: #F1F3F0;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, "Liberation Serif", serif;
+  --sans: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Liberation Sans", "DejaVu Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+html { color: var(--teks); font-family: var(--sans); }
+body { margin: 0; line-height: 1.45; }
+h1, h2, h3 { font-family: var(--serif); color: var(--hijau-tua); margin: 0; }
+p { margin: 0 0 .6em; }
+sub { font-size: .72em; vertical-align: -.25em; line-height: 0; }
+.angka, td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.redup { color: var(--teks-2); }
+.kecil { font-size: .86em; }
+
+/* Logo mark (text only; replace with the official logo file if desired). */
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-ksb {
+  display: inline-block; background: var(--hijau-tua); color: #fff; font-weight: 800;
+  letter-spacing: .04em; border-radius: 8px; padding: 9px 10px; font-size: 15px;
+  border-bottom: 3px solid var(--emas);
+}
+.logo-teks strong { display: block; white-space: nowrap; color: var(--hijau-tua); font-size: 13px; letter-spacing: .02em; }
+.logo-teks small { display: block; white-space: nowrap; color: var(--teks-2); font-size: 8.5px; letter-spacing: .08em; }
+
+/* Tables */
+table.data { width: 100%; border-collapse: collapse; }
+table.data th {
+  background: var(--hijau-tua); color: #fff; font-weight: 600; text-align: left;
+  padding: 6px 8px; font-size: .92em;
+}
+table.data td { padding: 5px 8px; border-bottom: 1px solid var(--garis); vertical-align: top; }
+table.data tr.total td { font-weight: 700; background: var(--hijau-muda); border-bottom: 0; }
+table.data tr.sorot td { background: var(--emas-muda); }
+table.data td.label { color: var(--teks); }
+
+/* Status badges: icon + label, never colour alone. */
+.badge {
+  display: inline-block; padding: 1px 8px 1px 6px; border-radius: 10px; font-size: .9em;
+  font-weight: 600; white-space: nowrap; border: 1px solid transparent;
+}
+.badge .ikon { display: inline-block; width: 1em; text-align: center; font-family: "DejaVu Sans", "Segoe UI Symbol", var(--sans); }
+.badge.ok { background: var(--hijau-muda); color: var(--hijau-tua); border-color: #C5D6C4; }
+.badge.tenggang { background: var(--emas-muda); color: var(--emas-teks); border-color: var(--emas); }
+.badge.telat { background: var(--marun-muda); color: var(--marun); border-color: #DDB3AC; }
+.badge.jadwal { background: var(--abu-muda); color: var(--teks-2); border-color: var(--garis); }
+.cek { color: var(--hijau); font-weight: 700; }
+.silang { color: var(--marun); font-weight: 700; }
+.melebihi { color: var(--marun); font-weight: 600; }
+
+/* Stat cards */
+.kartu-baris { display: flex; gap: 8px; margin: 10px 0 12px; }
+.kartu {
+  flex: 1 1 0; background: var(--hijau-tua); color: #fff; padding: 10px 12px 11px; border-radius: 3px;
+  min-width: 0;
+}
+.kartu:nth-child(2) { background: #3E6845; }
+.kartu:nth-child(3) { background: var(--hijau); }
+.kartu:nth-child(4) { background: #557A59; }
+.kartu .label { font-size: .74em; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; opacity: .92; }
+.kartu .nilai { font-size: 1.85em; font-weight: 700; line-height: 1.15; margin-top: 3px; white-space: nowrap; }
+.kartu .satuan { color: var(--emas); font-size: .55em; font-weight: 700; margin-left: 3px; }
+.kartu .ket { font-size: .78em; opacity: .9; margin-top: 2px; }
+.kartu .badge { margin-top: 4px; }
+
+.catatan-kaki { font-size: .8em; color: var(--teks-2); margin-top: 5px; }
+.kotak {
+  border: 1px solid var(--garis); background: var(--hijau-pucat); padding: 8px 12px; border-radius: 3px;
+}
+.kotak h3 { font-size: 1.05em; margin-bottom: 4px; }
+.kotak ul { margin: 0; padding-left: 1.1em; }
+.estimasi {
+  display: inline-block; font-size: .68em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--emas-teks); background: var(--emas-muda); border: 1px solid var(--emas); border-radius: 3px;
+  padding: 0 5px; vertical-align: middle;
+}body { background: #EEF2ED; font-size: 14px; }
+.wadah { max-width: 1180px; margin: 0 auto; padding: 20px 20px 40px; }
+.pita-contoh { background: var(--marun); color: #fff; text-align: center; font-weight: 600; padding: 7px 10px; font-size: 13px; }
+header.kop { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  border-bottom: 3px solid var(--hijau-tua); padding-bottom: 12px; margin-bottom: 14px; }
+header.kop h1 { font-size: 26px; }
+header.kop .meta { text-align: right; color: var(--teks-2); font-size: 13px; }
+.kartu-baris { flex-wrap: wrap; gap: 12px; }
+.kartu { flex: 1 1 220px; padding: 14px 16px; border-radius: 6px; }
+.kartu .nilai { font-size: 30px; }
+.kartu .ket { font-size: 12.5px; }
+.panel { background: #fff; border: 1px solid var(--garis); border-radius: 6px; padding: 14px 16px 10px; }
+.panel h2 { font-size: 17px; margin-bottom: 2px; }
+.panel .ket { font-size: 12.5px; color: var(--teks-2); margin-bottom: 6px; }
+.kisi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 14px; margin-top: 14px; }
+h2.bagian { font-size: 20px; margin: 26px 0 10px; }
+svg.grafik { display: block; width: 100%; height: auto; overflow: visible; }
+svg.grafik .kolom { cursor: default; outline: none; }
+svg.grafik .kolom:hover .tanda, svg.grafik .kolom:focus .tanda { opacity: .78; }
+svg.grafik .kolom:focus-visible .hit { stroke: var(--emas); stroke-width: 2; }
+.tooltip { position: fixed; pointer-events: none; background: #fff; border: 1px solid var(--garis); border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.12); padding: 6px 10px; font-size: 13px; font-weight: 600; color: var(--teks);
+  display: none; z-index: 10; max-width: 260px; }
+.kalender { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 10px; }
+.sel { background: #fff; border: 1px solid var(--garis); border-top: 4px solid var(--garis); border-radius: 6px; padding: 10px 12px; }
+.sel.ok { border-top-color: var(--hijau); }
+.sel.tenggang { border-top-color: var(--emas); }
+.sel.telat { border-top-color: var(--marun); }
+.sel .p { font-size: 12px; color: var(--teks-2); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.sel .tgl { font-size: 18px; font-weight: 700; margin: 2px 0; }
+.sel .baris { font-size: 12.5px; color: var(--teks-2); }
+.sel .jml { font-size: 13px; font-weight: 600; margin: 4px 0 6px; }
+.sel .badge { font-size: 12px; }
+table.data { background: #fff; font-size: 13px; }
+.gulir { overflow-x: auto; border: 1px solid var(--garis); border-radius: 6px; }
+footer { margin-top: 26px; font-size: 12.5px; color: var(--teks-2); }
+a { color: var(--hijau-tua); }
+</style>
+</head>
+<body>
+<div class="pita-contoh">CONTOH — Contoh data; bukan laporan resmi. Proyeksi dan dampak adalah estimasi.</div><div class="wadah">
+
+<header class="kop">
+  <div class="logo">
+    <span class="logo-ksb">KSB</span>
+    <span class="logo-teks"><strong>PT KITA SUKSES BERSAMA</strong><small>CANGKANG SAWIT · PALM KERNEL SHELL</small></span>
+  </div>
+  <div>
+    <h1>Dasbor Kumulatif Investor</h1>
+  </div>
+  <div class="meta">
+    Bapak/Ibu [Nama Investor] · pokok Rp1.000.000.000<br>
+    Per 11 April 2027 (hari ke-97) · data 3 dari 12 periode 30 hari
+  </div>
+</header>
+
+<div class="kartu-baris">
+  <div class="kartu">
+    <div class="label">Tonase terkirim (kumulatif)</div>
+    <div class="nilai">7.897<span class="satuan">ton</span></div>
+    <div class="ket">315 batch · periode 1–3</div>
+  </div>
+  <div class="kartu">
+    <div class="label">Laba kotor (kumulatif)</div>
+    <div class="nilai">Rp868 juta</div>
+    <div class="ket">sebelum overhead, pajak, biaya keuangan</div>
+  </div>
+  <div class="kartu">
+    <div class="label">Bagi hasil dibayar (kumulatif)</div>
+    <div class="nilai">Rp90 juta</div>
+    <div class="ket">3 dari 12 periode · 2 tepat waktu, 1 masa tenggang, 0 terlambat</div>
+  </div>
+  <div class="kartu">
+    <div class="label">CO<sub>2</sub> fosil dihindari (kumulatif)</div>
+    <div class="nilai">12.237<span class="satuan">ton</span></div>
+    <div class="ket">estimasi, bersih setelah emisi angkutan</div>
+  </div>
+</div>
+
+<div class="kisi">
+  <section class="panel">
+    <h2>Tonase terkirim per periode</h2>
+    <p class="ket">Ton, berat timbang pelanggan. Periode tanpa data dibiarkan kosong.</p>
+    <svg class="grafik" viewBox="0 0 640 220" width="100%" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Tonase cangkang diterima pelanggan per periode" font-family="Inter, &#39;Segoe UI&#39;, Roboto, Arial, &#39;Liberation Sans&#39;, sans-serif" xmlns="http://www.w3.org/2000/svg"><text x="54" y="197.5" text-anchor="end" font-size="10.5" fill="#5F6B60">0</text><line x1="62" x2="628" y1="138" y2="138" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="141.5" text-anchor="end" font-size="10.5" fill="#5F6B60">1.000</text><line x1="62" x2="628" y1="82" y2="82" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="85.5" text-anchor="end" font-size="10.5" fill="#5F6B60">2.000</text><line x1="62" x2="628" y1="26" y2="26" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="29.5" text-anchor="end" font-size="10.5" fill="#5F6B60">3.000</text><text x="85.6" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P1</text><g class="kolom" tabindex="0" role="img" aria-label="Periode 1: 2.606,6 t" data-tip="Periode 1: 2.606,6 t"><rect class="hit" x="63" y="26" width="45.2" height="168" fill="transparent"/><path class="tanda" d="M73.6,194 L73.6,52 Q73.6,48 77.6,48 L93.6,48 Q97.6,48 97.6,52 L97.6,194 Z" fill="#4E7A53"/></g><text x="132.8" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P2</text><g class="kolom" tabindex="0" role="img" aria-label="Periode 2: 2.658,7 t" data-tip="Periode 2: 2.658,7 t"><rect class="hit" x="110.2" y="26" width="45.2" height="168" fill="transparent"/><path class="tanda" d="M120.8,194 L120.8,49.1 Q120.8,45.1 124.8,45.1 L140.8,45.1 Q144.8,45.1 144.8,49.1 L144.8,194 Z" fill="#4E7A53"/></g><text x="179.9" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P3</text><g class="kolom" tabindex="0" role="img" aria-label="Periode 3: 2.631,7 t" data-tip="Periode 3: 2.631,7 t"><rect class="hit" x="157.3" y="26" width="45.2" height="168" fill="transparent"/><path class="tanda" d="M167.9,194 L167.9,50.6 Q167.9,46.6 171.9,46.6 L187.9,46.6 Q191.9,46.6 191.9,50.6 L191.9,194 Z" fill="#4E7A53"/></g><text x="179.9" y="40.6" text-anchor="middle" font-size="11" font-weight="600" fill="#1F2A20">2.632 t</text><text x="227.1" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P4</text><text x="274.2" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P5</text><text x="321.4" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P6</text><text x="368.6" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P7</text><text x="415.8" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P8</text><text x="462.9" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P9</text><text x="510.1" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P10</text><text x="557.2" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P11</text><text x="604.4" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P12</text><line x1="62" x2="628" y1="194" y2="194" stroke="#B9C3B8" stroke-width="1"/></svg>
+  </section>
+  <section class="panel">
+    <h2>Laba kotor per periode</h2>
+    <p class="ket">Rupiah. Garis putus-putus = kewajiban bagi hasil per periode 30 hari.</p>
+    <svg class="grafik" viewBox="0 0 640 220" width="100%" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Laba kotor per periode dibandingkan kewajiban bagi hasil" font-family="Inter, &#39;Segoe UI&#39;, Roboto, Arial, &#39;Liberation Sans&#39;, sans-serif" xmlns="http://www.w3.org/2000/svg"><text x="54" y="197.5" text-anchor="end" font-size="10.5" fill="#5F6B60">Rp0</text><line x1="62" x2="628" y1="152" y2="152" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="155.5" text-anchor="end" font-size="10.5" fill="#5F6B60">Rp100 jt</text><line x1="62" x2="628" y1="110" y2="110" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="113.5" text-anchor="end" font-size="10.5" fill="#5F6B60">Rp200 jt</text><line x1="62" x2="628" y1="68" y2="68" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="71.5" text-anchor="end" font-size="10.5" fill="#5F6B60">Rp300 jt</text><line x1="62" x2="628" y1="26" y2="26" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="29.5" text-anchor="end" font-size="10.5" fill="#5F6B60">Rp400 jt</text><text x="85.6" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P1</text><g class="kolom" tabindex="0" role="img" aria-label="Periode 1: Rp285.920.100" data-tip="Periode 1: Rp285.920.100"><rect class="hit" x="63" y="26" width="45.2" height="168" fill="transparent"/><path class="tanda" d="M73.6,194 L73.6,77.9 Q73.6,73.9 77.6,73.9 L93.6,73.9 Q97.6,73.9 97.6,77.9 L97.6,194 Z" fill="#4E7A53"/></g><text x="132.8" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P2</text><g class="kolom" tabindex="0" role="img" aria-label="Periode 2: Rp292.323.900" data-tip="Periode 2: Rp292.323.900"><rect class="hit" x="110.2" y="26" width="45.2" height="168" fill="transparent"/><path class="tanda" d="M120.8,194 L120.8,75.2 Q120.8,71.2 124.8,71.2 L140.8,71.2 Q144.8,71.2 144.8,75.2 L144.8,194 Z" fill="#4E7A53"/></g><text x="179.9" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P3</text><g class="kolom" tabindex="0" role="img" aria-label="Periode 3: Rp289.722.700" data-tip="Periode 3: Rp289.722.700"><rect class="hit" x="157.3" y="26" width="45.2" height="168" fill="transparent"/><path class="tanda" d="M167.9,194 L167.9,76.3 Q167.9,72.3 171.9,72.3 L187.9,72.3 Q191.9,72.3 191.9,76.3 L191.9,194 Z" fill="#4E7A53"/></g><text x="179.9" y="66.3" text-anchor="middle" font-size="11" font-weight="600" fill="#1F2A20">Rp289,7 juta</text><text x="227.1" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P4</text><text x="274.2" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P5</text><text x="321.4" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P6</text><text x="368.6" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P7</text><text x="415.8" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P8</text><text x="462.9" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P9</text><text x="510.1" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P10</text><text x="557.2" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P11</text><text x="604.4" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P12</text><line x1="62" x2="628" y1="194" y2="194" stroke="#B9C3B8" stroke-width="1"/><line x1="62" x2="628" y1="181.4" y2="181.4" stroke="#5F6B60" stroke-width="1.5" stroke-dasharray="6 4"/><text x="628" y="175.4" text-anchor="end" font-size="10" fill="#5F6B60">Bagi hasil per periode · Rp30 juta</text></svg>
+  </section>
+  <section class="panel">
+    <h2>Bagi hasil dibayar, kumulatif</h2>
+    <p class="ket">Rupiah, di luar pengembalian pokok di periode 12. Dibayar per periode 30 hari.</p>
+    <svg class="grafik" viewBox="0 0 640 220" width="100%" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Bagi hasil kumulatif yang sudah dibayar, di luar pengembalian pokok" font-family="Inter, &#39;Segoe UI&#39;, Roboto, Arial, &#39;Liberation Sans&#39;, sans-serif" xmlns="http://www.w3.org/2000/svg"><text x="54" y="197.5" text-anchor="end" font-size="10.5" fill="#5F6B60">Rp0</text><line x1="62" x2="628" y1="152" y2="152" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="155.5" text-anchor="end" font-size="10.5" fill="#5F6B60">Rp100 jt</text><line x1="62" x2="628" y1="110" y2="110" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="113.5" text-anchor="end" font-size="10.5" fill="#5F6B60">Rp200 jt</text><line x1="62" x2="628" y1="68" y2="68" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="71.5" text-anchor="end" font-size="10.5" fill="#5F6B60">Rp300 jt</text><line x1="62" x2="628" y1="26" y2="26" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="29.5" text-anchor="end" font-size="10.5" fill="#5F6B60">Rp400 jt</text><text x="85.6" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P1</text><g class="kolom" tabindex="0" role="img" aria-label="S.d. periode 1: Rp30.000.000" data-tip="S.d. periode 1: Rp30.000.000"><rect class="hit" x="63" y="26" width="45.2" height="168" fill="transparent"/><path class="tanda" d="M73.6,194 L73.6,185.4 Q73.6,181.4 77.6,181.4 L93.6,181.4 Q97.6,181.4 97.6,185.4 L97.6,194 Z" fill="#4E7A53"/></g><text x="132.8" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P2</text><g class="kolom" tabindex="0" role="img" aria-label="S.d. periode 2: Rp60.000.000" data-tip="S.d. periode 2: Rp60.000.000"><rect class="hit" x="110.2" y="26" width="45.2" height="168" fill="transparent"/><path class="tanda" d="M120.8,194 L120.8,172.8 Q120.8,168.8 124.8,168.8 L140.8,168.8 Q144.8,168.8 144.8,172.8 L144.8,194 Z" fill="#4E7A53"/></g><text x="179.9" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P3</text><g class="kolom" tabindex="0" role="img" aria-label="S.d. periode 3: Rp90.000.000" data-tip="S.d. periode 3: Rp90.000.000"><rect class="hit" x="157.3" y="26" width="45.2" height="168" fill="transparent"/><path class="tanda" d="M167.9,194 L167.9,160.2 Q167.9,156.2 171.9,156.2 L187.9,156.2 Q191.9,156.2 191.9,160.2 L191.9,194 Z" fill="#4E7A53"/></g><text x="179.9" y="150.2" text-anchor="middle" font-size="11" font-weight="600" fill="#1F2A20">Rp90 juta</text><text x="227.1" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P4</text><text x="274.2" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P5</text><text x="321.4" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P6</text><text x="368.6" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P7</text><text x="415.8" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P8</text><text x="462.9" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P9</text><text x="510.1" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P10</text><text x="557.2" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P11</text><text x="604.4" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P12</text><line x1="62" x2="628" y1="194" y2="194" stroke="#B9C3B8" stroke-width="1"/><line x1="62" x2="628" y1="42.8" y2="42.8" stroke="#5F6B60" stroke-width="1.5" stroke-dasharray="6 4"/><text x="628" y="36.8" text-anchor="end" font-size="10" fill="#5F6B60">Total 12 periode · Rp360 juta</text></svg>
+  </section>
+  <section class="panel">
+    <h2>CO<sub>2</sub> fosil dihindari, kumulatif <span class="estimasi">Estimasi</span></h2>
+    <p class="ket">Ton CO<sub>2</sub> bersih (batu bara digantikan × 1,69 − emisi angkutan).</p>
+    <svg class="grafik" viewBox="0 0 640 220" width="100%" preserveAspectRatio="xMidYMid meet" role="group" aria-label="CO2 fosil bersih dihindari, kumulatif, ton, estimasi" font-family="Inter, &#39;Segoe UI&#39;, Roboto, Arial, &#39;Liberation Sans&#39;, sans-serif" xmlns="http://www.w3.org/2000/svg"><text x="54" y="197.5" text-anchor="end" font-size="10.5" fill="#5F6B60">0</text><line x1="62" x2="628" y1="138" y2="138" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="141.5" text-anchor="end" font-size="10.5" fill="#5F6B60">5.000</text><line x1="62" x2="628" y1="82" y2="82" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="85.5" text-anchor="end" font-size="10.5" fill="#5F6B60">10 rb</text><line x1="62" x2="628" y1="26" y2="26" stroke="#E2E7E1" stroke-width="1"/><text x="54" y="29.5" text-anchor="end" font-size="10.5" fill="#5F6B60">15 rb</text><text x="85.6" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P1</text><g class="kolom" tabindex="0" role="img" aria-label="S.d. periode 1: 4.039 t CO₂ (estimasi)" data-tip="S.d. periode 1: 4.039 t CO₂ (estimasi)"><rect class="hit" x="63" y="26" width="45.2" height="168" fill="transparent"/><path class="tanda" d="M73.6,194 L73.6,152.8 Q73.6,148.8 77.6,148.8 L93.6,148.8 Q97.6,148.8 97.6,152.8 L97.6,194 Z" fill="#4E7A53"/></g><text x="132.8" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P2</text><g class="kolom" tabindex="0" role="img" aria-label="S.d. periode 2: 8.159 t CO₂ (estimasi)" data-tip="S.d. periode 2: 8.159 t CO₂ (estimasi)"><rect class="hit" x="110.2" y="26" width="45.2" height="168" fill="transparent"/><path class="tanda" d="M120.8,194 L120.8,106.6 Q120.8,102.6 124.8,102.6 L140.8,102.6 Q144.8,102.6 144.8,106.6 L144.8,194 Z" fill="#4E7A53"/></g><text x="179.9" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P3</text><g class="kolom" tabindex="0" role="img" aria-label="S.d. periode 3: 12.237 t CO₂ (estimasi)" data-tip="S.d. periode 3: 12.237 t CO₂ (estimasi)"><rect class="hit" x="157.3" y="26" width="45.2" height="168" fill="transparent"/><path class="tanda" d="M167.9,194 L167.9,61 Q167.9,57 171.9,57 L187.9,57 Q191.9,57 191.9,61 L191.9,194 Z" fill="#4E7A53"/></g><text x="179.9" y="51" text-anchor="middle" font-size="11" font-weight="600" fill="#1F2A20">12.237 t</text><text x="227.1" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P4</text><text x="274.2" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P5</text><text x="321.4" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P6</text><text x="368.6" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P7</text><text x="415.8" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P8</text><text x="462.9" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P9</text><text x="510.1" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P10</text><text x="557.2" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P11</text><text x="604.4" y="210" text-anchor="middle" font-size="10.5" fill="#5F6B60">P12</text><line x1="62" x2="628" y1="194" y2="194" stroke="#B9C3B8" stroke-width="1"/></svg>
+  </section>
+</div>
+
+<h2 class="bagian">Kalender pembayaran bagi hasil (12 periode)</h2>
+<p class="redup">Hari ke-0 = 4 Januari 2027. Jatuh tempo setiap 30 hari; masa tenggang 7 hari setelah jatuh tempo.
+Bagi hasil Rp30.000.000 per periode; periode 12 juga mengembalikan pokok.</p>
+<div class="kalender">
+  <div class="sel ok">
+    <div class="p">Periode 1</div>
+    <div class="tgl">3 Feb 2027</div>
+    <div class="baris">Jatuh tempo hari ke-30</div>
+    <div class="baris">Batas tenggang 10 Feb 2027 (hari ke-37)</div>
+    <div class="jml">Rp30.000.000</div>
+    <span class="badge ok"><span class="ikon" aria-hidden="true">✓</span> Tepat waktu</span>
+<div class="baris" style="margin-top:4px">Dibayar 3 Feb 2027 (hari ke-30)</div>  </div>
+  <div class="sel tenggang">
+    <div class="p">Periode 2</div>
+    <div class="tgl">5 Mar 2027</div>
+    <div class="baris">Jatuh tempo hari ke-60</div>
+    <div class="baris">Batas tenggang 12 Mar 2027 (hari ke-67)</div>
+    <div class="jml">Rp30.000.000</div>
+    <span class="badge tenggang"><span class="ikon" aria-hidden="true">◔</span> Masa tenggang</span>
+<div class="baris" style="margin-top:4px">Dibayar 9 Mar 2027 (hari ke-64)</div>  </div>
+  <div class="sel ok">
+    <div class="p">Periode 3</div>
+    <div class="tgl">4 Apr 2027</div>
+    <div class="baris">Jatuh tempo hari ke-90</div>
+    <div class="baris">Batas tenggang 11 Apr 2027 (hari ke-97)</div>
+    <div class="jml">Rp30.000.000</div>
+    <span class="badge ok"><span class="ikon" aria-hidden="true">✓</span> Tepat waktu</span>
+<div class="baris" style="margin-top:4px">Dibayar 2 Apr 2027 (hari ke-88)</div>  </div>
+  <div class="sel jadwal">
+    <div class="p">Periode 4</div>
+    <div class="tgl">4 Mei 2027</div>
+    <div class="baris">Jatuh tempo hari ke-120</div>
+    <div class="baris">Batas tenggang 11 Mei 2027 (hari ke-127)</div>
+    <div class="jml">Rp30.000.000</div>
+    <span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span>
+  </div>
+  <div class="sel jadwal">
+    <div class="p">Periode 5</div>
+    <div class="tgl">3 Jun 2027</div>
+    <div class="baris">Jatuh tempo hari ke-150</div>
+    <div class="baris">Batas tenggang 10 Jun 2027 (hari ke-157)</div>
+    <div class="jml">Rp30.000.000</div>
+    <span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span>
+  </div>
+  <div class="sel jadwal">
+    <div class="p">Periode 6</div>
+    <div class="tgl">3 Jul 2027</div>
+    <div class="baris">Jatuh tempo hari ke-180</div>
+    <div class="baris">Batas tenggang 10 Jul 2027 (hari ke-187)</div>
+    <div class="jml">Rp30.000.000</div>
+    <span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span>
+  </div>
+  <div class="sel jadwal">
+    <div class="p">Periode 7</div>
+    <div class="tgl">2 Agu 2027</div>
+    <div class="baris">Jatuh tempo hari ke-210</div>
+    <div class="baris">Batas tenggang 9 Agu 2027 (hari ke-217)</div>
+    <div class="jml">Rp30.000.000</div>
+    <span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span>
+  </div>
+  <div class="sel jadwal">
+    <div class="p">Periode 8</div>
+    <div class="tgl">1 Sep 2027</div>
+    <div class="baris">Jatuh tempo hari ke-240</div>
+    <div class="baris">Batas tenggang 8 Sep 2027 (hari ke-247)</div>
+    <div class="jml">Rp30.000.000</div>
+    <span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span>
+  </div>
+  <div class="sel jadwal">
+    <div class="p">Periode 9</div>
+    <div class="tgl">1 Okt 2027</div>
+    <div class="baris">Jatuh tempo hari ke-270</div>
+    <div class="baris">Batas tenggang 8 Okt 2027 (hari ke-277)</div>
+    <div class="jml">Rp30.000.000</div>
+    <span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span>
+  </div>
+  <div class="sel jadwal">
+    <div class="p">Periode 10</div>
+    <div class="tgl">31 Okt 2027</div>
+    <div class="baris">Jatuh tempo hari ke-300</div>
+    <div class="baris">Batas tenggang 7 Nov 2027 (hari ke-307)</div>
+    <div class="jml">Rp30.000.000</div>
+    <span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span>
+  </div>
+  <div class="sel jadwal">
+    <div class="p">Periode 11</div>
+    <div class="tgl">30 Nov 2027</div>
+    <div class="baris">Jatuh tempo hari ke-330</div>
+    <div class="baris">Batas tenggang 7 Des 2027 (hari ke-337)</div>
+    <div class="jml">Rp30.000.000</div>
+    <span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span>
+  </div>
+  <div class="sel jadwal">
+    <div class="p">Periode 12</div>
+    <div class="tgl">30 Des 2027</div>
+    <div class="baris">Jatuh tempo hari ke-360</div>
+    <div class="baris">Batas tenggang 6 Jan 2028 (hari ke-367)</div>
+    <div class="jml">Rp30.000.000 + pokok Rp1.000.000.000</div>
+    <span class="badge jadwal"><span class="ikon" aria-hidden="true">○</span> Dijadwalkan</span>
+  </div>
+</div>
+
+<h2 class="bagian">Tabel per periode</h2>
+<div class="gulir">
+<table class="data">
+  <tr>
+    <th>Periode</th><th>Rentang tanggal</th><th class="n">Batch</th><th class="n">Tonase (t)</th><th class="n">Susut</th>
+    <th class="n">Dok. lengkap</th><th class="n">Laba kotor</th><th class="n">ROIC</th><th class="n">Cakupan</th>
+    <th class="n">CO<sub>2</sub> bersih (t, est.)</th><th>Bagi hasil</th><th>Laporan</th>
+  </tr>
+  <tr>
+    <td>1</td><td>4 Januari – 2 Februari 2027</td><td class="n">104</td>
+    <td class="n">2.606,6</td>
+    <td class="n ">0,85%</td>
+    <td class="n">97%</td>
+    <td class="n">Rp285.920.100</td><td class="n">10,6%</td>
+    <td class="n">9,5×</td><td class="n">4.039</td>
+    <td><span class="badge ok"><span class="ikon" aria-hidden="true">✓</span> Tepat waktu</span></td>
+    <td><a href="laporan_periode_01.html">HTML</a></td>
+  </tr>
+  <tr>
+    <td>2</td><td>3 Februari – 4 Maret 2027</td><td class="n">106</td>
+    <td class="n">2.658,7</td>
+    <td class="n ">0,85%</td>
+    <td class="n">98%</td>
+    <td class="n">Rp292.323.900</td><td class="n">10,8%</td>
+    <td class="n">9,7×</td><td class="n">4.120</td>
+    <td><span class="badge tenggang"><span class="ikon" aria-hidden="true">◔</span> Masa tenggang</span></td>
+    <td><a href="laporan_periode_02.html">HTML</a></td>
+  </tr>
+  <tr>
+    <td>3</td><td>5 Maret – 3 April 2027</td><td class="n">105</td>
+    <td class="n">2.631,7</td>
+    <td class="n ">0,88%</td>
+    <td class="n">97%</td>
+    <td class="n">Rp289.722.700</td><td class="n">10,7%</td>
+    <td class="n">9,7×</td><td class="n">4.078</td>
+    <td><span class="badge ok"><span class="ikon" aria-hidden="true">✓</span> Tepat waktu</span></td>
+    <td><a href="laporan_periode_03.html">HTML</a></td>
+  </tr>
+  <tr class="total">
+    <td colspan="2">Total</td><td class="n">315</td><td class="n">7.897,0</td><td></td><td></td>
+    <td class="n">Rp867.966.700</td><td></td><td></td><td class="n">12.237</td><td colspan="2"></td>
+  </tr>
+</table>
+</div>
+
+<footer>
+  ROIC = laba kotor ÷ modal kerja (Rp2,7 miliar) per 30 hari. Cakupan = laba kotor ÷ bagi hasil periode.
+  Angka dampak adalah estimasi; CO<sub>2</sub> dari pembakaran cangkang adalah karbon biogenik dan dihitung terpisah dari CO<sub>2</sub> fosil.
+<strong>Contoh data; bukan laporan resmi. Proyeksi dan dampak adalah estimasi.</strong></footer>
+</div>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+<script>
+// Hover / keyboard-focus tooltip for chart columns. Text is set with textContent.
+(function () {
+  var tip = document.getElementById("tooltip");
+  function tampil(el, x, y) {
+    tip.textContent = el.getAttribute("data-tip");
+    tip.style.display = "block";
+    var w = tip.offsetWidth;
+    tip.style.left = Math.min(window.innerWidth - w - 8, x + 12) + "px";
+    tip.style.top = (y - tip.offsetHeight - 10) + "px";
+  }
+  function sembunyi() { tip.style.display = "none"; }
+  document.querySelectorAll("svg.grafik .kolom").forEach(function (el) {
+    el.addEventListener("pointermove", function (e) { tampil(el, e.clientX, e.clientY); });
+    el.addEventListener("pointerleave", sembunyi);
+    el.addEventListener("focus", function () {
+      var r = el.getBoundingClientRect();
+      tampil(el, r.left + r.width / 2, r.top);
+    });
+    el.addEventListener("blur", sembunyi);
+  });
+})();
+</script>
+</body>
+</html>
