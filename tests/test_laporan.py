@@ -77,3 +77,15 @@ def test_cli_periode_tanpa_data(tmp_path, capsys):
     kode = report.main(["--periode", "4", "--output", str(tmp_path), "--tanpa-pdf"])
     assert kode == 1
     assert "periode_04.csv" in capsys.readouterr().err
+
+
+def test_cli_situs(tmp_path):
+    folder = tmp_path / "site"
+    assert report.main(["--situs", "--folder-situs", str(folder)]) == 0
+    index = (folder / "index.html").read_text(encoding="utf-8")
+    for p in (1, 2, 3):
+        assert f'href="laporan_periode_0{p}.html"' in index
+        laporan = (folder / f"laporan_periode_0{p}.html").read_text(encoding="utf-8")
+        assert 'href="index.html"' in laporan  # link back to the dashboard
+    assert ".pdf" not in index  # the site carries HTML only
+    assert '<meta name="claude:search"' in index

@@ -143,8 +143,17 @@ def default_per_tanggal(investor: Investor, periode: int) -> date:
     return ambil_periode(investor.jadwal(), periode).tenggat
 
 
-def render_laporan(investor: Investor, periode: int, data_dir: str | Path, per_tanggal: date | None = None) -> tuple[str, HasilPeriode]:
-    """Render the period report to an HTML string."""
+def render_laporan(
+    investor: Investor,
+    periode: int,
+    data_dir: str | Path,
+    per_tanggal: date | None = None,
+    tautan_dasbor: str | None = "dashboard.html",
+) -> tuple[str, HasilPeriode]:
+    """Render the period report to an HTML string.
+
+    tautan_dasbor: href of the dashboard for the on-screen navigation bar (None hides the bar).
+    """
     per_tanggal = per_tanggal or default_per_tanggal(investor, periode)
     hasil = hitung_periode(investor, periode, data_dir, per_tanggal)
 
@@ -191,6 +200,8 @@ def render_laporan(investor: Investor, periode: int, data_dir: str | Path, per_t
         grafik_co2=grafik_co2,
         riwayat=riwayat,
         porsi_teks=teks_porsi(investor),
+        tautan_dasbor=tautan_dasbor,
+        periode_lain=[p for p in periode_tersedia(data_dir) if p <= investor.jumlah_periode],
     )
     return html, hasil
 

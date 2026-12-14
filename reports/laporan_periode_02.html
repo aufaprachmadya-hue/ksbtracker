@@ -117,7 +117,18 @@ body.laporan { font-size: 9.2pt; background: #E9EDE8; }
 }
 @media screen {
   .watermark, .kaki-teks, .kepala-teks { display: none; }
+  .gulir { overflow-x: auto; }
 }
+@media print {
+  .nav-situs { display: none; }
+}
+.nav-situs {
+  max-width: 210mm; margin: 0 auto; background: var(--hijau-tua); color: #fff; padding: 8px 14mm;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 10pt;
+}
+.nav-situs a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+.nav-situs strong { color: var(--emas); }
+
 
 .pita-contoh {
   max-width: 210mm; margin: 0 auto; background: var(--marun); color: #fff; text-align: center;
@@ -177,13 +188,35 @@ svg.grafik { display: block; width: 100%; height: auto; }
 table.ops td, table.ops th { font-size: 8.6pt; }
 table.ops td.nama, table.ops td:first-child { white-space: nowrap; }
 table.ops.pabrik td:first-child { white-space: normal; }
-td .baris2, th .baris2 { display: block; font-size: .86em; color: var(--teks-2); }</style>
+td .baris2, th .baris2 { display: block; font-size: .86em; color: var(--teks-2); }
+
+/* Phone layout (screen only); kept last so it overrides the rules above. */
+@media screen and (max-width: 760px) {
+  body.laporan { font-size: 10pt; }
+  .kertas { padding: 18px 14px 24px; }
+  .nav-situs { padding: 8px 14px; }
+  .kop { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .kop-meta { text-align: left; }
+  .judul h1 { font-size: 20pt; }
+  table.identitas td { display: block; width: auto !important; border: 0; padding: 1px 4px; }
+  table.identitas td.v { border-bottom: 1px dashed var(--garis); padding-bottom: 5px; }
+  .dua-kolom, .dua-kolom.lebar-kiri { grid-template-columns: minmax(0, 1fr); }
+  .kartu-baris { flex-wrap: wrap; }
+  .kartu { flex: 1 1 40%; }
+  .ttd { flex-direction: column; gap: 14px; }
+  table.rumus td.rumus { white-space: normal; }
+}</style>
 </head>
 <body class="laporan">
 <span class="kaki-teks">PT Kita Sukses Bersama · Laporan Investor Periode ke-2 · Contoh data; bukan laporan resmi · Angka dampak adalah estimasi</span>
 <span class="kepala-teks">Laporan Investor · Periode ke-2 (3 Februari – 4 Maret 2027) · Bapak/Ibu [Nama Investor]</span>
 <div class="watermark" aria-hidden="true">CONTOH</div>
 <div class="pita-contoh">CONTOH — Contoh data; bukan laporan resmi. Proyeksi dan dampak adalah estimasi.</div>
+<nav class="nav-situs" aria-label="Navigasi laporan">
+  <a href="dashboard.html">← Dasbor kumulatif</a>
+  <span class="nav-periode">Laporan periode:
+<a href="laporan_periode_01.html">1</a> · <strong aria-current="page">2</strong> · <a href="laporan_periode_03.html">3</a>  </span>
+</nav>
 <main class="kertas">
 
 <header class="kop">
@@ -338,6 +371,7 @@ atau siklus truk. Hari ke-0 = 4 Januari 2027 (tanggal dana diterima). Jatuh temp
 360; masa tenggang 7 hari (batas hari ke-37, 67, 97 … 367).
 Periode ke-12 juga mengembalikan seluruh pokok.</p>
 
+<div class="gulir">
 <table class="data bh">
   <tr>
     <th>Periode</th><th>Jatuh tempo</th><th>Batas masa tenggang</th><th class="n">Jumlah</th><th>Tanggal bayar</th><th>Status</th>
@@ -443,6 +477,7 @@ Periode ke-12 juga mengembalikan seluruh pokok.</p>
     <td class="n">Rp1.360.000.000</td><td colspan="2"></td>
   </tr>
 </table>
+</div>
 
 <div class="dua-kolom" style="margin-top:8px">
   <table class="data">
@@ -492,6 +527,7 @@ Seluruh angka dampak di bawah adalah <strong>estimasi</strong> berdasarkan asums
 <p class="catatan-kaki">Porsi investor = pokok investasi ÷ total modal kerja (Rp1 miliar ÷ Rp2,7 miliar).</p>
 
 <h3 class="sub">Perhitungan dampak (seluruh operasi)</h3>
+<div class="gulir">
 <table class="data rumus tetap-utuh">
   <tr><th>No</th><th>Langkah</th><th>Rumus</th><th>Perhitungan</th><th class="n">Hasil</th></tr>
   <tr><td>1</td><td>Cangkang diterima pelanggan</td><td class="rumus">Σ berat timbang pelanggan</td><td>106 batch</td><td class="n">2.658,7&nbsp;t</td></tr>
@@ -502,6 +538,7 @@ Seluruh angka dampak di bawah adalah <strong>estimasi</strong> berdasarkan asums
   <tr><td>6</td><td>SO<sub>2</sub> dihindari</td><td class="rumus">batu bara × 0,004 × 2 − cangkang × 0,001 × 2</td><td>2.532,1 × 0,008 − 2.658,7 × 0,002</td><td class="n">14,9&nbsp;t</td></tr>
   <tr><td>7</td><td>Penghematan energi pelanggan</td><td class="rumus">batu bara × 4,2 Gcal × (Rp357.000 − Rp300.000)</td><td>2.532,1 × 4,2 × Rp57.000/Gcal</td><td class="n">Rp606.179.040</td></tr>
 </table>
+</div>
 <p class="catatan-kaki">Asumsi: nilai kalor cangkang ±4.000 kcal/kg, batu bara ICI-4 4.200 kcal/kg; faktor emisi batu bara 96,1 kg CO<sub>2</sub>/GJ
 (IPCC 2006); jarak angkut ±750 km dengan 0,08 kg CO<sub>2</sub>/ton-km; kadar sulfur batu bara 0,4% dan cangkang 0,1% (faktor 2 = konversi S → SO<sub>2</sub>);
 harga energi batu bara Rp357.000/Gcal dan cangkang Rp300.000/Gcal.
@@ -518,6 +555,7 @@ tanaman sawit, bukan dari cadangan fosil — sehingga dihitung terpisah dari CO<
 <h2 class="bagian mulai-halaman"><span class="no">6</span>Dokumen Batch</h2>
 <p>104 dari 106 batch memiliki dokumen lengkap (BAP loading, BAST, invoice).
 47 invoice sudah dibayar maincon per 12 Maret 2027.</p>
+<div class="gulir">
 <table class="data batch">
   <thead>
     <tr><th class="n">No</th><th>Batch</th><th>Loading</th><th>Pabrik asal</th><th class="n">Muat kg</th><th class="n">Terima kg</th>
@@ -1379,6 +1417,7 @@ tanaman sawit, bukan dari cadangan fosil — sehingga dihitung terpisah dari CO<
     </tr>
   </tbody>
 </table>
+</div>
 <p class="catatan-kaki">Muat = berat loading di pabrik mitra; Terima = berat timbang pelanggan; Dibayar = tanggal invoice dibayar maincon
 (kosong = belum per tanggal laporan); Dok. ✓ = dokumen lengkap. Susut di atas standar 1% ditandai marun. Dokumen lengkap = BAP loading (3 pihak), tiket timbang, BAST di pabrik
 pelanggan, dan invoice. Dokumen pendukung (BAP, BAST, invoice, bukti bayar maincon, bukti transfer bagi hasil, mutasi rekening dana investor)

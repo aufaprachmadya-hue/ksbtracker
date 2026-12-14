@@ -88,6 +88,7 @@ python report.py --periode 3 --tanggal-laporan 2027-04-08
 
 | Opsi | Keterangan |
 |---|---|
+| `--situs` | situs web statis di `site/`: `index.html` (dasbor) dan laporan HTML semua periode yang saling bertaut |
 | `--periode N` | laporan untuk periode N (1–12) dan perbarui dasbor |
 | `--semua` | laporan untuk semua periode yang punya `data/periode_XX.csv` |
 | `--dashboard` | hanya `reports/dashboard.html` (semua periode yang ada datanya) |
@@ -97,6 +98,17 @@ python report.py --periode 3 --tanggal-laporan 2027-04-08
 
 Kode keluar: `0` berhasil, `1` data atau konfigurasi belum valid (semua kesalahan ditampilkan sekaligus),
 `2` HTML dibuat tetapi PDF gagal karena mesin PDF belum terpasang.
+
+### Situs web
+
+```bash
+python report.py --situs
+```
+
+Membuat folder `site/` berisi `index.html` (dasbor kumulatif) dan `laporan_periode_XX.html` untuk setiap
+periode, dengan navigasi antarhalaman. Semua CSS, grafik, dan skrip ada di dalam file, sehingga folder ini
+bisa diunggah apa adanya ke hosting statis mana pun (mis. GitHub Pages atau Netlify). Situs hanya memuat HTML;
+PDF tetap dibuat dengan `--periode` atau `--semua`. Jalankan ulang setelah data berubah.
 
 ## Cara mengisi CSV
 

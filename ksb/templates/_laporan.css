@@ -21,7 +21,18 @@ body.laporan { font-size: 9.2pt; background: #E9EDE8; }
 }
 @media screen {
   .watermark, .kaki-teks, .kepala-teks { display: none; }
+  .gulir { overflow-x: auto; }
 }
+@media print {
+  .nav-situs { display: none; }
+}
+.nav-situs {
+  max-width: 210mm; margin: 0 auto; background: var(--hijau-tua); color: #fff; padding: 8px 14mm;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 10pt;
+}
+.nav-situs a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+.nav-situs strong { color: var(--emas); }
+
 
 .pita-contoh {
   max-width: 210mm; margin: 0 auto; background: var(--marun); color: #fff; text-align: center;
@@ -82,3 +93,20 @@ table.ops td, table.ops th { font-size: 8.6pt; }
 table.ops td.nama, table.ops td:first-child { white-space: nowrap; }
 table.ops.pabrik td:first-child { white-space: normal; }
 td .baris2, th .baris2 { display: block; font-size: .86em; color: var(--teks-2); }
+
+/* Phone layout (screen only); kept last so it overrides the rules above. */
+@media screen and (max-width: 760px) {
+  body.laporan { font-size: 10pt; }
+  .kertas { padding: 18px 14px 24px; }
+  .nav-situs { padding: 8px 14px; }
+  .kop { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .kop-meta { text-align: left; }
+  .judul h1 { font-size: 20pt; }
+  table.identitas td { display: block; width: auto !important; border: 0; padding: 1px 4px; }
+  table.identitas td.v { border-bottom: 1px dashed var(--garis); padding-bottom: 5px; }
+  .dua-kolom, .dua-kolom.lebar-kiri { grid-template-columns: minmax(0, 1fr); }
+  .kartu-baris { flex-wrap: wrap; }
+  .kartu { flex: 1 1 40%; }
+  .ttd { flex-direction: column; gap: 14px; }
+  table.rumus td.rumus { white-space: normal; }
+}

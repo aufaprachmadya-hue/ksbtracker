@@ -17,6 +17,14 @@
 <div class="watermark" aria-hidden="true">CONTOH</div>
 <div class="pita-contoh">CONTOH — Contoh data; bukan laporan resmi. Proyeksi dan dampak adalah estimasi.</div>
 {% endif %}
+{% if tautan_dasbor %}
+<nav class="nav-situs" aria-label="Navigasi laporan">
+  <a href="{{ tautan_dasbor }}">← Dasbor kumulatif</a>
+  <span class="nav-periode">Laporan periode:
+  {% for p in periode_lain %}{% if p == jp.periode %}<strong aria-current="page">{{ p }}</strong>{% else %}<a href="laporan_periode_{{ "%02d"|format(p) }}.html">{{ p }}</a>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}
+  </span>
+</nav>
+{% endif %}
 <main class="kertas">
 
 <header class="kop">
@@ -176,6 +184,7 @@ atau siklus truk. Hari ke-0 = {{ investor.tanggal_dana_diterima|tanggal }} (tang
 {{ 30 * investor.jumlah_periode }}; masa tenggang 7 hari (batas hari ke-37, 67, 97 … {{ 30 * investor.jumlah_periode + 7 }}).
 Periode ke-{{ investor.jumlah_periode }} juga mengembalikan seluruh pokok.</p>
 
+<div class="gulir">
 <table class="data bh">
   <tr>
     <th>Periode</th><th>Jatuh tempo</th><th>Batas masa tenggang</th><th class="n">Jumlah</th><th>Tanggal bayar</th><th>Status</th>
@@ -196,6 +205,7 @@ Periode ke-{{ investor.jumlah_periode }} juga mengembalikan seluruh pokok.</p>
     <td class="n">{{ ringkas_bh.total_kewajiban|rupiah }}</td><td colspan="2"></td>
   </tr>
 </table>
+</div>
 
 <div class="dua-kolom" style="margin-top:8px">
   <table class="data">
@@ -246,6 +256,7 @@ Seluruh angka dampak di bawah adalah <strong>estimasi</strong> berdasarkan asums
 <p class="catatan-kaki">Porsi investor = pokok investasi ÷ total modal kerja ({{ investor.pokok_investasi|rupiah_ringkas }} ÷ {{ investor.modal_kerja_total|rupiah_ringkas }}).</p>
 
 <h3 class="sub">Perhitungan dampak (seluruh operasi)</h3>
+<div class="gulir">
 <table class="data rumus tetap-utuh">
   <tr><th>No</th><th>Langkah</th><th>Rumus</th><th>Perhitungan</th><th class="n">Hasil</th></tr>
   <tr><td>1</td><td>Cangkang diterima pelanggan</td><td class="rumus">Σ berat timbang pelanggan</td><td>{{ ops.jumlah_batch }} batch</td><td class="n">{{ ton(dampak.tonase_cangkang_t) }}</td></tr>
@@ -256,6 +267,7 @@ Seluruh angka dampak di bawah adalah <strong>estimasi</strong> berdasarkan asums
   <tr><td>6</td><td>SO<sub>2</sub> dihindari</td><td class="rumus">batu bara × 0,004 × 2 − cangkang × 0,001 × 2</td><td>{{ dampak.batu_bara_t|angka(1) }} × 0,008 − {{ dampak.tonase_cangkang_t|angka(1) }} × 0,002</td><td class="n">{{ ton(dampak.so2_t) }}</td></tr>
   <tr><td>7</td><td>Penghematan energi pelanggan</td><td class="rumus">batu bara × 4,2 Gcal × (Rp357.000 − Rp300.000)</td><td>{{ dampak.batu_bara_t|angka(1) }} × 4,2 × Rp57.000/Gcal</td><td class="n">{{ dampak.penghematan_rp|rupiah }}</td></tr>
 </table>
+</div>
 <p class="catatan-kaki">Asumsi: nilai kalor cangkang ±4.000 kcal/kg, batu bara ICI-4 4.200 kcal/kg; faktor emisi batu bara 96,1 kg CO<sub>2</sub>/GJ
 (IPCC 2006); jarak angkut ±750 km dengan 0,08 kg CO<sub>2</sub>/ton-km; kadar sulfur batu bara 0,4% dan cangkang 0,1% (faktor 2 = konversi S → SO<sub>2</sub>);
 harga energi batu bara Rp357.000/Gcal dan cangkang Rp300.000/Gcal.
@@ -274,6 +286,7 @@ tanaman sawit, bukan dari cadangan fosil — sehingga dihitung terpisah dari CO<
 <h2 class="bagian mulai-halaman"><span class="no">6</span>Dokumen Batch</h2>
 <p>{{ ops.dokumen_lengkap }} dari {{ ops.jumlah_batch }} batch memiliki dokumen lengkap (BAP loading, BAST, invoice).
 {{ keu.invoice_lunas }} invoice sudah dibayar maincon per {{ per_tanggal|tanggal }}.</p>
+<div class="gulir">
 <table class="data batch">
   <thead>
     <tr><th class="n">No</th><th>Batch</th><th>Loading</th><th>Pabrik asal</th><th class="n">Muat kg</th><th class="n">Terima kg</th>
@@ -297,6 +310,7 @@ tanaman sawit, bukan dari cadangan fosil — sehingga dihitung terpisah dari CO<
     </tr>
   </tbody>
 </table>
+</div>
 <p class="catatan-kaki">Muat = berat loading di pabrik mitra; Terima = berat timbang pelanggan; Dibayar = tanggal invoice dibayar maincon
 (kosong = belum per tanggal laporan); Dok. ✓ = dokumen lengkap. Susut di atas standar 1% ditandai marun. Dokumen lengkap = BAP loading (3 pihak), tiket timbang, BAST di pabrik
 pelanggan, dan invoice. Dokumen pendukung (BAP, BAST, invoice, bukti bayar maincon, bukti transfer bagi hasil, mutasi rekening dana investor)
