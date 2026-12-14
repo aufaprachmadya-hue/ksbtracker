@@ -1,0 +1,11 @@
+nama_investor: Investor Contoh
+pokok_investasi: 1000000000
+tanggal_dana_diterima: 2025-01-01
+porsi_bagi_hasil: 0.03
+jumlah_periode: 12
+# Tanggal pembayaran investor untuk seluruh kewajiban periode tersebut.
+# Jangan mengisi tanggal jika bagi hasil (dan pokok pada periode 12) belum lunas.
+pembayaran:
+  1: 2025-01-31
+  2: 2025-03-05
+  3: 2025-04-01
